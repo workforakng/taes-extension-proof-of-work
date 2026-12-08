@@ -1,0 +1,5 @@
+model,seeds,accuracy_%,macro_f1_%,energy_mJ_per_image,mean_firing_rate,params_M
+teacher,1,88.05 +- n/a,87.18 +- n/a,18.8009 +- n/a,n/a,23.52
+student_kd,1,83.19 +- n/a,82.16 +- n/a,0.3031 +- n/a,0.0631 +- n/a,11.18
+student_nokd,1,80.97 +- n/a,79.76 +- n/a,0.2994 +- n/a,0.0613 +- n/a,11.18
+student_conv,1,88.64 +- n/a,87.69 +- n/a,7.8728 +- n/a,0.0751 +- n/a,11.17

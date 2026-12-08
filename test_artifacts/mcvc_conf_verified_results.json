@@ -1,0 +1,556 @@
+{
+  "conference_checkpoints_test": {
+    "ResNet50_Teacher": {
+      "n": 678,
+      "correct": 597,
+      "acc": 88.05,
+      "wilson95": [
+        85.39,
+        90.28
+      ],
+      "macro_precision": 87.28,
+      "macro_recall": 87.36,
+      "macro_f1": 87.18,
+      "ece": 6.6,
+      "params_M": 23.52,
+      "latency_ms": 3.337
+    },
+    "ResNet34_Assistant": {
+      "n": 678,
+      "correct": 594,
+      "acc": 87.61,
+      "wilson95": [
+        84.92,
+        89.88
+      ],
+      "macro_precision": 86.63,
+      "macro_recall": 86.83,
+      "macro_f1": 86.68,
+      "ece": 2.82,
+      "params_M": 21.29,
+      "teacher_agree": 87.32,
+      "mcnemar_vs_teacher": {
+        "b": 37,
+        "c": 34,
+        "p": 0.8125886494061619
+      },
+      "latency_ms": 2.417
+    },
+    "ResNet18_Student": {
+      "n": 678,
+      "correct": 606,
+      "acc": 89.38,
+      "wilson95": [
+        86.84,
+        91.48
+      ],
+      "macro_precision": 88.3,
+      "macro_recall": 88.65,
+      "macro_f1": 88.41,
+      "ece": 1.91,
+      "params_M": 11.18,
+      "teacher_agree": 90.41,
+      "mcnemar_vs_teacher": {
+        "b": 22,
+        "c": 31,
+        "p": 0.27167916606550335
+      },
+      "latency_ms": 1.264
+    }
+  },
+  "conference_r18_val": {
+    "n": 677,
+    "correct": 607,
+    "acc": 89.66,
+    "wilson95": [
+      87.14,
+      91.73
+    ],
+    "macro_precision": 89.05,
+    "macro_recall": 89.22,
+    "macro_f1": 89.09,
+    "ece": 3.95,
+    "params_M": 11.18
+  },
+  "ablation_mv3_linear_kd_test": {
+    "n": 678,
+    "correct": 614,
+    "acc": 90.56,
+    "wilson95": [
+      88.13,
+      92.54
+    ],
+    "macro_precision": 89.87,
+    "macro_recall": 89.21,
+    "macro_f1": 89.4,
+    "ece": 2.31,
+    "params_M": 1.52,
+    "teacher_agree": 90.12,
+    "mcnemar_vs_teacher": {
+      "b": 19,
+      "c": 36,
+      "p": 0.030028945411892487
+    },
+    "mcnemar_vs_conf_r18": {
+      "conf_wrong_this_correct": 23,
+      "conf_correct_this_wrong": 15,
+      "p": 0.2558750795433298
+    },
+    "latency_ms": 2.917
+  },
+  "ablation_mv3_fastkan_no_emeans_test": {
+    "n": 678,
+    "correct": 614,
+    "acc": 90.56,
+    "wilson95": [
+      88.13,
+      92.54
+    ],
+    "macro_precision": 89.97,
+    "macro_recall": 89.29,
+    "macro_f1": 89.56,
+    "ece": 4.01,
+    "params_M": 1.55,
+    "teacher_agree": 89.38,
+    "mcnemar_vs_teacher": {
+      "b": 22,
+      "c": 39,
+      "p": 0.03961701489849968
+    },
+    "mcnemar_vs_conf_r18": {
+      "conf_wrong_this_correct": 23,
+      "conf_correct_this_wrong": 15,
+      "p": 0.2558750795433298
+    },
+    "latency_ms": 3.403
+  },
+  "mv3_fastkan_emeans_3seed_test": [
+    {
+      "n": 678,
+      "correct": 618,
+      "acc": 91.15,
+      "wilson95": [
+        88.77,
+        93.06
+      ],
+      "macro_precision": 90.14,
+      "macro_recall": 90.22,
+      "macro_f1": 90.12,
+      "ece": 3.49,
+      "params_M": 1.55,
+      "teacher_agree": 90.41,
+      "mcnemar_vs_teacher": {
+        "b": 16,
+        "c": 37,
+        "p": 0.005486344876760141
+      },
+      "mcnemar_vs_conf_r18": {
+        "conf_wrong_this_correct": 22,
+        "conf_correct_this_wrong": 10,
+        "p": 0.050102459732443094
+      },
+      "seed": 42,
+      "val_acc": 89.96,
+      "latency_ms": 3.52
+    },
+    {
+      "n": 678,
+      "correct": 619,
+      "acc": 91.3,
+      "wilson95": [
+        88.94,
+        93.19
+      ],
+      "macro_precision": 90.49,
+      "macro_recall": 90.09,
+      "macro_f1": 90.22,
+      "ece": 2.82,
+      "params_M": 1.55,
+      "teacher_agree": 92.04,
+      "mcnemar_vs_teacher": {
+        "b": 11,
+        "c": 33,
+        "p": 0.0012600338162656044
+      },
+      "mcnemar_vs_conf_r18": {
+        "conf_wrong_this_correct": 22,
+        "conf_correct_this_wrong": 9,
+        "p": 0.029449373483657837
+      },
+      "seed": 43,
+      "val_acc": 90.4,
+      "latency_ms": 3.881
+    },
+    {
+      "n": 678,
+      "correct": 613,
+      "acc": 90.41,
+      "wilson95": [
+        87.96,
+        92.41
+      ],
+      "macro_precision": 89.97,
+      "macro_recall": 88.97,
+      "macro_f1": 89.25,
+      "ece": 2.51,
+      "params_M": 1.55,
+      "teacher_agree": 91.0,
+      "mcnemar_vs_teacher": {
+        "b": 17,
+        "c": 33,
+        "p": 0.032839137564268484
+      },
+      "mcnemar_vs_conf_r18": {
+        "conf_wrong_this_correct": 21,
+        "conf_correct_this_wrong": 14,
+        "p": 0.31050465907901537
+      },
+      "seed": 44,
+      "val_acc": 90.4,
+      "latency_ms": 2.709
+    }
+  ],
+  "mv3_fastkan_emeans_3seed_val": [
+    {
+      "n": 677,
+      "correct": 609,
+      "acc": 89.96,
+      "wilson95": [
+        87.46,
+        92.0
+      ],
+      "macro_precision": 89.26,
+      "macro_recall": 89.71,
+      "macro_f1": 89.42,
+      "ece": 3.98,
+      "params_M": 1.55,
+      "mcnemar_vs_conf_r18": {
+        "conf_wrong_this_correct": 19,
+        "conf_correct_this_wrong": 17,
+        "p": 0.8679394004284404
+      }
+    },
+    {
+      "n": 677,
+      "correct": 612,
+      "acc": 90.4,
+      "wilson95": [
+        87.95,
+        92.4
+      ],
+      "macro_precision": 89.77,
+      "macro_recall": 90.07,
+      "macro_f1": 89.82,
+      "ece": 3.67,
+      "params_M": 1.55,
+      "mcnemar_vs_conf_r18": {
+        "conf_wrong_this_correct": 15,
+        "conf_correct_this_wrong": 10,
+        "p": 0.42435622215270996
+      }
+    },
+    {
+      "n": 677,
+      "correct": 612,
+      "acc": 90.4,
+      "wilson95": [
+        87.95,
+        92.4
+      ],
+      "macro_precision": 89.89,
+      "macro_recall": 90.26,
+      "macro_f1": 89.92,
+      "ece": 4.38,
+      "params_M": 1.55,
+      "mcnemar_vs_conf_r18": {
+        "conf_wrong_this_correct": 18,
+        "conf_correct_this_wrong": 13,
+        "p": 0.47312965989112854
+      }
+    }
+  ],
+  "mv3_fastkan_emeans_summary_test": {
+    "acc_mean": 90.95,
+    "acc_std": 0.48,
+    "f1_mean": 89.86,
+    "prec_mean": 90.2,
+    "rec_mean": 89.76,
+    "ece_mean": 2.94,
+    "agree_mean": 91.15,
+    "params_M": 1.55,
+    "latency_ms": 3.52
+  },
+  "fig1_plate_audit": {
+    "Chinook_fb.jpg": {
+      "split": "val",
+      "true_class": "military_helicopter",
+      "space_r18_pred": "military_helicopter",
+      "space_r18_conf": 99.99,
+      "fastkan_pred": "military_helicopter",
+      "fastkan_conf": 100.0
+    },
+    "1523527111Ashok20Leyland.jpg": {
+      "split": "val",
+      "true_class": "military_truck",
+      "space_r18_pred": "military_truck",
+      "space_r18_conf": 56.99,
+      "fastkan_pred": "military_truck",
+      "fastkan_conf": 73.5
+    },
+    "1530384251-6388.jpg": {
+      "split": "val",
+      "true_class": "military_aircraft",
+      "space_r18_pred": "military_aircraft",
+      "space_r18_conf": 55.24,
+      "fastkan_pred": "military_aircraft",
+      "fastkan_conf": 64.91
+    }
+  },
+  "test_resolved_examples": [
+    {
+      "file": "images235(9).jpg",
+      "true_class": "civilian_car",
+      "space_r18_pred": "military_aircraft",
+      "space_r18_conf": 56.86,
+      "fastkan_pred": "civilian_car",
+      "fastkan_conf": 83.21
+    },
+    {
+      "file": "images615.jpg",
+      "true_class": "military_tank",
+      "space_r18_pred": "military_truck",
+      "space_r18_conf": 79.44,
+      "fastkan_pred": "military_tank",
+      "fastkan_conf": 50.57
+    },
+    {
+      "file": "images41(6).jpg",
+      "true_class": "military_helicopter",
+      "space_r18_pred": "military_truck",
+      "space_r18_conf": 65.18,
+      "fastkan_pred": "military_helicopter",
+      "fastkan_conf": 95.61
+    },
+    {
+      "file": "6ipo6XBMT.jpg",
+      "true_class": "civilian_car",
+      "space_r18_pred": "civilian_aircraft",
+      "space_r18_conf": 50.22,
+      "fastkan_pred": "civilian_car",
+      "fastkan_conf": 83.2
+    },
+    {
+      "file": "220px-TWA_1940.jpg",
+      "true_class": "civilian_aircraft",
+      "space_r18_pred": "civilian_car",
+      "space_r18_conf": 22.93,
+      "fastkan_pred": "civilian_aircraft",
+      "fastkan_conf": 28.5
+    },
+    {
+      "file": "images109(4).jpg",
+      "true_class": "military_truck",
+      "space_r18_pred": "civilian_car",
+      "space_r18_conf": 59.39,
+      "fastkan_pred": "military_truck",
+      "fastkan_conf": 56.04
+    },
+    {
+      "file": "images122(11).jpg",
+      "true_class": "military_aircraft",
+      "space_r18_pred": "civilian_aircraft",
+      "space_r18_conf": 79.94,
+      "fastkan_pred": "military_aircraft",
+      "fastkan_conf": 52.9
+    },
+    {
+      "file": "images353.jpg",
+      "true_class": "military_truck",
+      "space_r18_pred": "military_tank",
+      "space_r18_conf": 63.75,
+      "fastkan_pred": "military_truck",
+      "fastkan_conf": 39.56
+    },
+    {
+      "file": "images14(1).jpg",
+      "true_class": "military_tank",
+      "space_r18_pred": "civilian_car",
+      "space_r18_conf": 78.6,
+      "fastkan_pred": "military_tank",
+      "fastkan_conf": 89.65
+    },
+    {
+      "file": "diy-army-tank-pen-holder-amp-boxes-colorful_161943_1466667782_2_600x600.jpg",
+      "true_class": "military_tank",
+      "space_r18_pred": "civilian_car",
+      "space_r18_conf": 93.02,
+      "fastkan_pred": "military_tank",
+      "fastkan_conf": 83.0
+    },
+    {
+      "file": "us-military-plane.jpg",
+      "true_class": "military_aircraft",
+      "space_r18_pred": "civilian_aircraft",
+      "space_r18_conf": 61.69,
+      "fastkan_pred": "military_aircraft",
+      "fastkan_conf": 61.09
+    },
+    {
+      "file": "images348(7).jpg",
+      "true_class": "military_helicopter",
+      "space_r18_pred": "military_aircraft",
+      "space_r18_conf": 45.38,
+      "fastkan_pred": "military_helicopter",
+      "fastkan_conf": 89.24
+    },
+    {
+      "file": "bajaj_maxima_1.jpg",
+      "true_class": "civilian_car",
+      "space_r18_pred": "military_truck",
+      "space_r18_conf": 71.46,
+      "fastkan_pred": "civilian_car",
+      "fastkan_conf": 53.17
+    },
+    {
+      "file": "images40(8).jpg",
+      "true_class": "civilian_car",
+      "space_r18_pred": "civilian_aircraft",
+      "space_r18_conf": 54.55,
+      "fastkan_pred": "civilian_car",
+      "fastkan_conf": 68.92
+    },
+    {
+      "file": "images64(5).jpg",
+      "true_class": "military_aircraft",
+      "space_r18_pred": "civilian_aircraft",
+      "space_r18_conf": 45.44,
+      "fastkan_pred": "military_aircraft",
+      "fastkan_conf": 67.84
+    },
+    {
+      "file": "images46(2).jpg",
+      "true_class": "military_tank",
+      "space_r18_pred": "military_truck",
+      "space_r18_conf": 50.62,
+      "fastkan_pred": "military_tank",
+      "fastkan_conf": 76.06
+    },
+    {
+      "file": "400px-AH-1Z_Line_Drawing.svg.jpg",
+      "true_class": "military_helicopter",
+      "space_r18_pred": "military_aircraft",
+      "space_r18_conf": 53.96,
+      "fastkan_pred": "military_helicopter",
+      "fastkan_conf": 84.64
+    },
+    {
+      "file": "fighter-jet-plane-in-flight-military-aircraft-army-airplane-flying-in-sky-with-clouds-rear-top-view-3d-rendering-2A9D7H3.jpg",
+      "true_class": "military_aircraft",
+      "space_r18_pred": "civilian_aircraft",
+      "space_r18_conf": 74.93,
+      "fastkan_pred": "military_aircraft",
+      "fastkan_conf": 67.95
+    },
+    {
+      "file": "images605.jpg",
+      "true_class": "military_tank",
+      "space_r18_pred": "military_aircraft",
+      "space_r18_conf": 42.98,
+      "fastkan_pred": "military_tank",
+      "fastkan_conf": 51.41
+    },
+    {
+      "file": "v-280_dab05922_for-web-copy.jpg",
+      "true_class": "military_helicopter",
+      "space_r18_pred": "military_aircraft",
+      "space_r18_conf": 50.4,
+      "fastkan_pred": "military_helicopter",
+      "fastkan_conf": 74.71
+    },
+    {
+      "file": "images255.jpg",
+      "true_class": "civilian_car",
+      "space_r18_pred": "military_truck",
+      "space_r18_conf": 53.01,
+      "fastkan_pred": "civilian_car",
+      "fastkan_conf": 45.39
+    },
+    {
+      "file": "images36(8).jpg",
+      "true_class": "civilian_car",
+      "space_r18_pred": "civilian_aircraft",
+      "space_r18_conf": 51.09,
+      "fastkan_pred": "civilian_car",
+      "fastkan_conf": 62.93
+    }
+  ],
+  "test_total_space_r18_errors": 72,
+  "test_resolved_count": 22,
+  "r18_fastkan_emeans_test": {
+    "n": 678,
+    "correct": 605,
+    "acc": 89.23,
+    "wilson95": [
+      86.67,
+      91.35
+    ],
+    "macro_precision": 88.48,
+    "macro_recall": 87.74,
+    "macro_f1": 88.01,
+    "ece": 3.63,
+    "params_M": 11.19,
+    "teacher_agree": 88.79,
+    "mcnemar_vs_teacher": {
+      "b": 26,
+      "c": 34,
+      "p": 0.36629400670329104
+    },
+    "mcnemar_vs_conf_r18": {
+      "conf_wrong_this_correct": 16,
+      "conf_correct_this_wrong": 17,
+      "p": 1.0
+    },
+    "latency_ms": 1.369
+  },
+  "matched_ann128_kd_test": {
+    "n": 678,
+    "correct": 590,
+    "acc": 87.02,
+    "wilson95": [
+      84.28,
+      89.34
+    ],
+    "macro_precision": 86.2,
+    "macro_recall": 86.2,
+    "macro_f1": 86.18,
+    "ece": 8.53,
+    "params_M": 11.18,
+    "teacher_agree": 90.86,
+    "mcnemar_vs_teacher": {
+      "b": 29,
+      "c": 22,
+      "p": 0.4010619910279374
+    },
+    "latency_ms": 1.118
+  },
+  "matched_ann128_nokd_test": {
+    "n": 678,
+    "correct": 577,
+    "acc": 85.1,
+    "wilson95": [
+      82.23,
+      87.59
+    ],
+    "macro_precision": 84.13,
+    "macro_recall": 84.18,
+    "macro_f1": 84.12,
+    "ece": 8.98,
+    "params_M": 11.18,
+    "teacher_agree": 87.46,
+    "mcnemar_vs_teacher": {
+      "b": 45,
+      "c": 25,
+      "p": 0.022462895492509273
+    }
+  }
+}
