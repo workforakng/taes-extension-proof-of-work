@@ -1,0 +1,91 @@
+{
+  "mounted_ckpts": [
+    "/home/akng/Downloads/Efficient-Knowledge-Distillation-for-Lightweight-Image-Classification/mar20_artifacts/best_mar20_mobilenetv3_fastkan.pth",
+    "/home/akng/Downloads/Efficient-Knowledge-Distillation-for-Lightweight-Image-Classification/mar20_artifacts/best_mar20_spiking_resnet.pth",
+    "/home/akng/Downloads/Efficient-Knowledge-Distillation-for-Lightweight-Image-Classification/mar20_artifacts/stage1_resnet50_teacher.pth",
+    "/home/akng/Downloads/Efficient-Knowledge-Distillation-for-Lightweight-Image-Classification/mar20_artifacts/stage2_resnet34_assistant.pth",
+    "/home/akng/Downloads/Efficient-Knowledge-Distillation-for-Lightweight-Image-Classification/mar20_artifacts/stage3_resnet18_fastkan.pth",
+    "/home/akng/Downloads/Efficient-Knowledge-Distillation-for-Lightweight-Image-Classification/mar20_artifacts/stage4_mobilenetv3_fastkan.pth",
+    "/home/akng/Downloads/Efficient-Knowledge-Distillation-for-Lightweight-Image-Classification/mar20_artifacts/stage5_spiking_resnet_snn.pth"
+  ],
+  "models": {
+    "sota_teacher_r50": {
+      "n_samples": 14346,
+      "params": 23549012,
+      "params_M": 23.549,
+      "top1_acc": 91.29,
+      "top5_acc": 98.82,
+      "macro_precision": 91.22,
+      "macro_recall": 92.39,
+      "macro_f1": 91.51,
+      "ece": 6.43,
+      "batch1_latency_ms": 2.784,
+      "batch64_per_img_ms": 2.36
+    },
+    "v2_teacher_r50": {
+      "n_samples": 14346,
+      "params": 23549012,
+      "params_M": 23.549,
+      "top1_acc": 91.29,
+      "top5_acc": 98.82,
+      "macro_precision": 91.22,
+      "macro_recall": 92.39,
+      "macro_f1": 91.51,
+      "ece": 6.43,
+      "batch1_latency_ms": 2.78,
+      "batch64_per_img_ms": 2.361
+    },
+    "v2_assistant_r34": {
+      "n_samples": 14346,
+      "params": 21294932,
+      "params_M": 21.295,
+      "top1_acc": 90.67,
+      "top5_acc": 99.05,
+      "macro_precision": 90.42,
+      "macro_recall": 91.67,
+      "macro_f1": 90.8,
+      "ece": 5.82,
+      "batch1_latency_ms": 2.439,
+      "batch64_per_img_ms": 1.175
+    },
+    "v2_student_r18_kan": {
+      "n_samples": 14346,
+      "params": 12402532,
+      "params_M": 12.403,
+      "top1_acc": 89.43,
+      "top5_acc": 98.75,
+      "macro_precision": 89.28,
+      "macro_recall": 89.9,
+      "macro_f1": 89.37,
+      "ece": 4.16,
+      "batch1_latency_ms": 1.336,
+      "batch64_per_img_ms": 0.688
+    },
+    "v2_edge_mv3_kan": {
+      "n_samples": 14346,
+      "params": 2300484,
+      "params_M": 2.3,
+      "top1_acc": 84.8,
+      "top5_acc": 98.45,
+      "macro_precision": 86.49,
+      "macro_recall": 87.17,
+      "macro_f1": 86.38,
+      "ece": 3.03,
+      "batch1_latency_ms": 2.573,
+      "batch64_per_img_ms": 0.171
+    },
+    "v2_snn_sew": {
+      "n_samples": 14346,
+      "params": 309940,
+      "params_M": 0.31,
+      "top1_acc": 29.64,
+      "top5_acc": 65.27,
+      "macro_precision": 25.68,
+      "macro_recall": 23.81,
+      "macro_f1": 19.76,
+      "ece": 5.58,
+      "batch1_latency_ms": 4.79,
+      "batch64_per_img_ms": 4.268
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Large artifacts live in the GitHub release, not in git history
+data/*.pth
+data/*.zip
+__pycache__/
+*.pyc
