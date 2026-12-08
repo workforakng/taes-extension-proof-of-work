@@ -1,0 +1,724 @@
+{
+  "summary": {
+    "teacher_resnet50_224": {
+      "n_seeds": 5,
+      "acc_mean": 98.43,
+      "acc_std": 0.34,
+      "macro_precision_mean": 98.49,
+      "macro_precision_std": 0.36,
+      "macro_recall_mean": 98.38,
+      "macro_recall_std": 0.26,
+      "macro_f1_mean": 98.42,
+      "macro_f1_std": 0.32,
+      "ece_mean": 0.66,
+      "ece_std": 0.21,
+      "params": 23528522,
+      "latency_ms": 5.9894
+    },
+    "assistant_resnet34_224": {
+      "n_seeds": 5,
+      "acc_mean": 99.14,
+      "acc_std": 0.22,
+      "macro_precision_mean": 99.14,
+      "macro_precision_std": 0.21,
+      "macro_recall_mean": 99.05,
+      "macro_recall_std": 0.24,
+      "macro_f1_mean": 99.09,
+      "macro_f1_std": 0.23,
+      "ece_mean": 0.57,
+      "ece_std": 0.15,
+      "params": 21289802,
+      "latency_ms": 6.3075
+    },
+    "progressive_resnet18_224": {
+      "n_seeds": 5,
+      "acc_mean": 99.05,
+      "acc_std": 0.29,
+      "macro_precision_mean": 99.07,
+      "macro_precision_std": 0.29,
+      "macro_recall_mean": 98.96,
+      "macro_recall_std": 0.31,
+      "macro_f1_mean": 99.01,
+      "macro_f1_std": 0.3,
+      "ece_mean": 0.5,
+      "ece_std": 0.16,
+      "params": 11181642,
+      "latency_ms": 3.1477
+    },
+    "edge_mobilenetv3_fastkan_emeans": {
+      "n_seeds": 5,
+      "acc_mean": 99.0,
+      "acc_std": 0.22,
+      "macro_precision_mean": 99.01,
+      "macro_precision_std": 0.23,
+      "macro_recall_mean": 98.91,
+      "macro_recall_std": 0.25,
+      "macro_f1_mean": 98.95,
+      "macro_f1_std": 0.25,
+      "ece_mean": 0.62,
+      "ece_std": 0.1,
+      "params": 1579296,
+      "latency_ms": 5.3783
+    },
+    "teacher_resnet18_224": {
+      "n_seeds": 5,
+      "acc_mean": 99.27,
+      "acc_std": 0.15,
+      "macro_precision_mean": 99.29,
+      "macro_precision_std": 0.16,
+      "macro_recall_mean": 99.23,
+      "macro_recall_std": 0.16,
+      "macro_f1_mean": 99.25,
+      "macro_f1_std": 0.16,
+      "ece_mean": 0.36,
+      "ece_std": 0.09,
+      "params": 11181642
+    },
+    "matched_ann88_kd": {
+      "n_seeds": 5,
+      "acc_mean": 98.33,
+      "acc_std": 0.15,
+      "macro_precision_mean": 98.37,
+      "macro_precision_std": 0.15,
+      "macro_recall_mean": 98.24,
+      "macro_recall_std": 0.18,
+      "macro_f1_mean": 98.29,
+      "macro_f1_std": 0.17,
+      "ece_mean": 0.74,
+      "ece_std": 0.19,
+      "params": 2797034,
+      "latency_ms": 2.0124
+    },
+    "matched_ann88_nokd": {
+      "n_seeds": 5,
+      "acc_mean": 97.66,
+      "acc_std": 0.19,
+      "macro_precision_mean": 97.72,
+      "macro_precision_std": 0.19,
+      "macro_recall_mean": 97.57,
+      "macro_recall_std": 0.18,
+      "macro_f1_mean": 97.62,
+      "macro_f1_std": 0.19,
+      "ece_mean": 0.83,
+      "ece_std": 0.11,
+      "params": 2797034
+    }
+  },
+  "per_seed": {
+    "teacher_resnet50_224": [
+      {
+        "n": 2425,
+        "correct": 2375,
+        "acc": 97.9381,
+        "wilson95": [
+          97.29,
+          98.43
+        ],
+        "macro_precision": 97.9473,
+        "macro_recall": 98.0274,
+        "macro_f1": 97.9502,
+        "ece": 0.5334,
+        "seed": 0,
+        "val_acc": 100.0,
+        "params": 23528522,
+        "latency_ms": 5.9894
+      },
+      {
+        "n": 2425,
+        "correct": 2388,
+        "acc": 98.4742,
+        "wilson95": [
+          97.9,
+          98.89
+        ],
+        "macro_precision": 98.5988,
+        "macro_recall": 98.4144,
+        "macro_f1": 98.4973,
+        "ece": 0.8611,
+        "seed": 1,
+        "val_acc": 100.0,
+        "params": 23528522,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2395,
+        "acc": 98.7629,
+        "wilson95": [
+          98.24,
+          99.13
+        ],
+        "macro_precision": 98.7884,
+        "macro_recall": 98.6391,
+        "macro_f1": 98.6997,
+        "ece": 0.3805,
+        "seed": 2,
+        "val_acc": 99.2727,
+        "params": 23528522,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2394,
+        "acc": 98.7216,
+        "wilson95": [
+          98.19,
+          99.1
+        ],
+        "macro_precision": 98.8139,
+        "macro_recall": 98.6183,
+        "macro_f1": 98.7088,
+        "ece": 0.6629,
+        "seed": 3,
+        "val_acc": 99.6364,
+        "params": 23528522,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2383,
+        "acc": 98.268,
+        "wilson95": [
+          97.67,
+          98.72
+        ],
+        "macro_precision": 98.3181,
+        "macro_recall": 98.2157,
+        "macro_f1": 98.2474,
+        "ece": 0.8665,
+        "seed": 4,
+        "val_acc": 99.6364,
+        "params": 23528522,
+        "latency_ms": null
+      }
+    ],
+    "assistant_resnet34_224": [
+      {
+        "n": 2425,
+        "correct": 2406,
+        "acc": 99.2165,
+        "wilson95": [
+          98.78,
+          99.5
+        ],
+        "macro_precision": 99.207,
+        "macro_recall": 99.1587,
+        "macro_f1": 99.178,
+        "ece": 0.4302,
+        "seed": 0,
+        "val_acc": 99.6364,
+        "params": 21289802,
+        "latency_ms": 6.3075
+      },
+      {
+        "n": 2425,
+        "correct": 2405,
+        "acc": 99.1753,
+        "wilson95": [
+          98.73,
+          99.47
+        ],
+        "macro_precision": 99.1834,
+        "macro_recall": 99.0786,
+        "macro_f1": 99.1278,
+        "ece": 0.5865,
+        "seed": 1,
+        "val_acc": 100.0,
+        "params": 21289802,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2406,
+        "acc": 99.2165,
+        "wilson95": [
+          98.78,
+          99.5
+        ],
+        "macro_precision": 99.1782,
+        "macro_recall": 99.1147,
+        "macro_f1": 99.14,
+        "ece": 0.5396,
+        "seed": 2,
+        "val_acc": 100.0,
+        "params": 21289802,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2409,
+        "acc": 99.3402,
+        "wilson95": [
+          98.93,
+          99.59
+        ],
+        "macro_precision": 99.3562,
+        "macro_recall": 99.2683,
+        "macro_f1": 99.3092,
+        "ece": 0.4971,
+        "seed": 3,
+        "val_acc": 100.0,
+        "params": 21289802,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2395,
+        "acc": 98.7629,
+        "wilson95": [
+          98.24,
+          99.13
+        ],
+        "macro_precision": 98.7839,
+        "macro_recall": 98.6396,
+        "macro_f1": 98.7028,
+        "ece": 0.8145,
+        "seed": 4,
+        "val_acc": 100.0,
+        "params": 21289802,
+        "latency_ms": null
+      }
+    ],
+    "progressive_resnet18_224": [
+      {
+        "n": 2425,
+        "correct": 2404,
+        "acc": 99.134,
+        "wilson95": [
+          98.68,
+          99.43
+        ],
+        "macro_precision": 99.1394,
+        "macro_recall": 99.0855,
+        "macro_f1": 99.1025,
+        "ece": 0.4157,
+        "seed": 0,
+        "val_acc": 99.2727,
+        "params": 11181642,
+        "teacher_agree": 98.14,
+        "latency_ms": 3.1477
+      },
+      {
+        "n": 2425,
+        "correct": 2409,
+        "acc": 99.3402,
+        "wilson95": [
+          98.93,
+          99.59
+        ],
+        "macro_precision": 99.3301,
+        "macro_recall": 99.2388,
+        "macro_f1": 99.2779,
+        "ece": 0.3236,
+        "seed": 1,
+        "val_acc": 100.0,
+        "params": 11181642,
+        "teacher_agree": 98.56,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2403,
+        "acc": 99.0928,
+        "wilson95": [
+          98.63,
+          99.4
+        ],
+        "macro_precision": 99.0922,
+        "macro_recall": 98.9752,
+        "macro_f1": 99.0206,
+        "ece": 0.4628,
+        "seed": 2,
+        "val_acc": 100.0,
+        "params": 11181642,
+        "teacher_agree": 99.01,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2404,
+        "acc": 99.134,
+        "wilson95": [
+          98.68,
+          99.43
+        ],
+        "macro_precision": 99.195,
+        "macro_recall": 99.0857,
+        "macro_f1": 99.1316,
+        "ece": 0.5736,
+        "seed": 3,
+        "val_acc": 100.0,
+        "params": 11181642,
+        "teacher_agree": 98.89,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2390,
+        "acc": 98.5567,
+        "wilson95": [
+          98.0,
+          98.96
+        ],
+        "macro_precision": 98.5759,
+        "macro_recall": 98.4278,
+        "macro_f1": 98.4928,
+        "ece": 0.7484,
+        "seed": 4,
+        "val_acc": 100.0,
+        "params": 11181642,
+        "teacher_agree": 97.98,
+        "latency_ms": null
+      }
+    ],
+    "edge_mobilenetv3_fastkan_emeans": [
+      {
+        "n": 2425,
+        "correct": 2400,
+        "acc": 98.9691,
+        "wilson95": [
+          98.48,
+          99.3
+        ],
+        "macro_precision": 99.0157,
+        "macro_recall": 98.9103,
+        "macro_f1": 98.9555,
+        "ece": 0.5281,
+        "seed": 0,
+        "val_acc": 99.2727,
+        "params": 1579296,
+        "teacher_agree": 97.44,
+        "latency_ms": 5.3783
+      },
+      {
+        "n": 2425,
+        "correct": 2404,
+        "acc": 99.134,
+        "wilson95": [
+          98.68,
+          99.43
+        ],
+        "macro_precision": 99.1378,
+        "macro_recall": 99.0712,
+        "macro_f1": 99.0992,
+        "ece": 0.5582,
+        "seed": 1,
+        "val_acc": 100.0,
+        "params": 1579296,
+        "teacher_agree": 98.19,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2392,
+        "acc": 98.6392,
+        "wilson95": [
+          98.1,
+          99.03
+        ],
+        "macro_precision": 98.6079,
+        "macro_recall": 98.4714,
+        "macro_f1": 98.5234,
+        "ece": 0.7874,
+        "seed": 2,
+        "val_acc": 100.0,
+        "params": 1579296,
+        "teacher_agree": 98.23,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2404,
+        "acc": 99.134,
+        "wilson95": [
+          98.68,
+          99.43
+        ],
+        "macro_precision": 99.1156,
+        "macro_recall": 99.0416,
+        "macro_f1": 99.0719,
+        "ece": 0.6123,
+        "seed": 3,
+        "val_acc": 100.0,
+        "params": 1579296,
+        "teacher_agree": 98.27,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2404,
+        "acc": 99.134,
+        "wilson95": [
+          98.68,
+          99.43
+        ],
+        "macro_precision": 99.1565,
+        "macro_recall": 99.0563,
+        "macro_f1": 99.0994,
+        "ece": 0.6309,
+        "seed": 4,
+        "val_acc": 99.6364,
+        "params": 1579296,
+        "teacher_agree": 97.94,
+        "latency_ms": null
+      }
+    ],
+    "teacher_resnet18_224": [
+      {
+        "n": 2425,
+        "correct": 2406,
+        "acc": 99.2165,
+        "wilson95": [
+          98.78,
+          99.5
+        ],
+        "macro_precision": 99.225,
+        "macro_recall": 99.1582,
+        "macro_f1": 99.1869,
+        "ece": 0.2269,
+        "seed": 0,
+        "val_acc": 99.6364,
+        "params": 11181642
+      },
+      {
+        "n": 2425,
+        "correct": 2406,
+        "acc": 99.2165,
+        "wilson95": [
+          98.78,
+          99.5
+        ],
+        "macro_precision": 99.2671,
+        "macro_recall": 99.1736,
+        "macro_f1": 99.2147,
+        "ece": 0.4222,
+        "seed": 1,
+        "val_acc": 100.0,
+        "params": 11181642
+      },
+      {
+        "n": 2425,
+        "correct": 2403,
+        "acc": 99.0928,
+        "wilson95": [
+          98.63,
+          99.4
+        ],
+        "macro_precision": 99.1067,
+        "macro_recall": 99.0639,
+        "macro_f1": 99.0829,
+        "ece": 0.2975,
+        "seed": 2,
+        "val_acc": 100.0,
+        "params": 11181642
+      },
+      {
+        "n": 2425,
+        "correct": 2413,
+        "acc": 99.5052,
+        "wilson95": [
+          99.14,
+          99.72
+        ],
+        "macro_precision": 99.5376,
+        "macro_recall": 99.488,
+        "macro_f1": 99.5091,
+        "ece": 0.4477,
+        "seed": 3,
+        "val_acc": 100.0,
+        "params": 11181642
+      },
+      {
+        "n": 2425,
+        "correct": 2408,
+        "acc": 99.299,
+        "wilson95": [
+          98.88,
+          99.56
+        ],
+        "macro_precision": 99.3128,
+        "macro_recall": 99.2464,
+        "macro_f1": 99.2741,
+        "ece": 0.3907,
+        "seed": 4,
+        "val_acc": 99.6364,
+        "params": 11181642
+      }
+    ],
+    "matched_ann88_kd": [
+      {
+        "n": 2425,
+        "correct": 2388,
+        "acc": 98.4742,
+        "wilson95": [
+          97.9,
+          98.89
+        ],
+        "macro_precision": 98.5192,
+        "macro_recall": 98.4141,
+        "macro_f1": 98.4598,
+        "ece": 0.8153,
+        "seed": 0,
+        "val_acc": 99.6364,
+        "params": 2797034,
+        "teacher_agree": 98.47,
+        "latency_ms": 2.0124
+      },
+      {
+        "n": 2425,
+        "correct": 2379,
+        "acc": 98.1031,
+        "wilson95": [
+          97.48,
+          98.57
+        ],
+        "macro_precision": 98.1659,
+        "macro_recall": 98.0402,
+        "macro_f1": 98.0888,
+        "ece": 1.0219,
+        "seed": 1,
+        "val_acc": 100.0,
+        "params": 2797034,
+        "teacher_agree": 98.1,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2386,
+        "acc": 98.3918,
+        "wilson95": [
+          97.81,
+          98.82
+        ],
+        "macro_precision": 98.4365,
+        "macro_recall": 98.3406,
+        "macro_f1": 98.3815,
+        "ece": 0.6906,
+        "seed": 2,
+        "val_acc": 100.0,
+        "params": 2797034,
+        "teacher_agree": 98.35,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2387,
+        "acc": 98.433,
+        "wilson95": [
+          97.86,
+          98.86
+        ],
+        "macro_precision": 98.4658,
+        "macro_recall": 98.3636,
+        "macro_f1": 98.4044,
+        "ece": 0.5032,
+        "seed": 3,
+        "val_acc": 100.0,
+        "params": 2797034,
+        "teacher_agree": 98.27,
+        "latency_ms": null
+      },
+      {
+        "n": 2425,
+        "correct": 2383,
+        "acc": 98.268,
+        "wilson95": [
+          97.67,
+          98.72
+        ],
+        "macro_precision": 98.2523,
+        "macro_recall": 98.0541,
+        "macro_f1": 98.1352,
+        "ece": 0.6845,
+        "seed": 4,
+        "val_acc": 99.2727,
+        "params": 2797034,
+        "teacher_agree": 98.1,
+        "latency_ms": null
+      }
+    ],
+    "matched_ann88_nokd": [
+      {
+        "n": 2425,
+        "correct": 2370,
+        "acc": 97.732,
+        "wilson95": [
+          97.06,
+          98.25
+        ],
+        "macro_precision": 97.798,
+        "macro_recall": 97.7119,
+        "macro_f1": 97.7315,
+        "ece": 0.7704,
+        "seed": 0,
+        "val_acc": 98.9091,
+        "params": 2797034
+      },
+      {
+        "n": 2425,
+        "correct": 2367,
+        "acc": 97.6082,
+        "wilson95": [
+          96.92,
+          98.15
+        ],
+        "macro_precision": 97.7249,
+        "macro_recall": 97.5003,
+        "macro_f1": 97.5961,
+        "ece": 0.6647,
+        "seed": 1,
+        "val_acc": 100.0,
+        "params": 2797034
+      },
+      {
+        "n": 2425,
+        "correct": 2366,
+        "acc": 97.567,
+        "wilson95": [
+          96.87,
+          98.11
+        ],
+        "macro_precision": 97.5696,
+        "macro_recall": 97.4349,
+        "macro_f1": 97.4762,
+        "ece": 0.927,
+        "seed": 2,
+        "val_acc": 100.0,
+        "params": 2797034
+      },
+      {
+        "n": 2425,
+        "correct": 2375,
+        "acc": 97.9381,
+        "wilson95": [
+          97.29,
+          98.43
+        ],
+        "macro_precision": 97.9986,
+        "macro_recall": 97.8076,
+        "macro_f1": 97.8887,
+        "ece": 0.9049,
+        "seed": 3,
+        "val_acc": 100.0,
+        "params": 2797034
+      },
+      {
+        "n": 2425,
+        "correct": 2363,
+        "acc": 97.4433,
+        "wilson95": [
+          96.74,
+          98.0
+        ],
+        "macro_precision": 97.5207,
+        "macro_recall": 97.3835,
+        "macro_f1": 97.4248,
+        "ece": 0.8723,
+        "seed": 4,
+        "val_acc": 99.2727,
+        "params": 2797034
+      }
+    ]
+  },
+  "elapsed_sec": 6589.7
+}

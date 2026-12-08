@@ -1,0 +1,174 @@
+{
+  "split": {
+    "train": 5417,
+    "val": 677,
+    "test": 678
+  },
+  "device": "cuda",
+  "models": {
+    "resnet50": {
+      "n": 678,
+      "acc": 88.0531,
+      "wilson95": [
+        85.39,
+        90.28
+      ],
+      "macro_precision": 87.2774,
+      "macro_recall": 87.3602,
+      "macro_f1": 87.1848,
+      "ece15": 6.5979,
+      "per_class": {
+        "0": {
+          "precision": 86.17,
+          "recall": 87.1,
+          "f1": 86.63,
+          "n": 93
+        },
+        "1": {
+          "precision": 92.31,
+          "recall": 92.31,
+          "f1": 92.31,
+          "n": 156
+        },
+        "2": {
+          "precision": 70.1,
+          "recall": 80.95,
+          "f1": 75.14,
+          "n": 84
+        },
+        "3": {
+          "precision": 97.71,
+          "recall": 89.51,
+          "f1": 93.43,
+          "n": 143
+        },
+        "4": {
+          "precision": 95.56,
+          "recall": 87.76,
+          "f1": 91.49,
+          "n": 98
+        },
+        "5": {
+          "precision": 81.82,
+          "recall": 86.54,
+          "f1": 84.11,
+          "n": 104
+        }
+      }
+    },
+    "resnet34": {
+      "n": 678,
+      "acc": 87.6106,
+      "wilson95": [
+        84.92,
+        89.88
+      ],
+      "macro_precision": 86.6341,
+      "macro_recall": 86.8286,
+      "macro_f1": 86.6821,
+      "ece15": 2.8221,
+      "per_class": {
+        "0": {
+          "precision": 85.86,
+          "recall": 91.4,
+          "f1": 88.54,
+          "n": 93
+        },
+        "1": {
+          "precision": 89.87,
+          "recall": 91.03,
+          "f1": 90.45,
+          "n": 156
+        },
+        "2": {
+          "precision": 75.61,
+          "recall": 73.81,
+          "f1": 74.7,
+          "n": 84
+        },
+        "3": {
+          "precision": 97.73,
+          "recall": 90.21,
+          "f1": 93.82,
+          "n": 143
+        },
+        "4": {
+          "precision": 91.84,
+          "recall": 91.84,
+          "f1": 91.84,
+          "n": 98
+        },
+        "5": {
+          "precision": 78.9,
+          "recall": 82.69,
+          "f1": 80.75,
+          "n": 104
+        }
+      }
+    },
+    "resnet18": {
+      "n": 678,
+      "acc": 89.3805,
+      "wilson95": [
+        86.84,
+        91.48
+      ],
+      "macro_precision": 88.2953,
+      "macro_recall": 88.6534,
+      "macro_f1": 88.4089,
+      "ece15": 1.9105,
+      "per_class": {
+        "0": {
+          "precision": 84.69,
+          "recall": 89.25,
+          "f1": 86.91,
+          "n": 93
+        },
+        "1": {
+          "precision": 95.27,
+          "recall": 90.38,
+          "f1": 92.76,
+          "n": 156
+        },
+        "2": {
+          "precision": 81.25,
+          "recall": 77.38,
+          "f1": 79.27,
+          "n": 84
+        },
+        "3": {
+          "precision": 97.1,
+          "recall": 93.71,
+          "f1": 95.37,
+          "n": 143
+        },
+        "4": {
+          "precision": 89.0,
+          "recall": 90.82,
+          "f1": 89.9,
+          "n": 98
+        },
+        "5": {
+          "precision": 82.46,
+          "recall": 90.38,
+          "f1": 86.24,
+          "n": 104
+        }
+      }
+    }
+  },
+  "mcnemar_r50_vs_r18": {
+    "n01": 22,
+    "n10": 31,
+    "chi2": 1.2075,
+    "p": 0.271818
+  },
+  "error_audit": {
+    "listed_rows": 62,
+    "conference_errors_listed": 53,
+    "improved_model_recoveries": 46,
+    "recovery_rate_pct": 86.8,
+    "errors_in_reproduction": 72
+  },
+  "elapsed_sec": 15.7
+}

@@ -1,0 +1,901 @@
+{
+  "constants_pJ": {
+    "mac": 4.6,
+    "accumulate": 0.9
+  },
+  "caveat": "Operation-count estimate with 45 nm constants (4.6 pJ per 32-bit FP MAC, 0.9 pJ per accumulate). Not a hardware measurement; no neuromorphic hardware was used.",
+  "teacher": {
+    "total_mac": 1813566464,
+    "energy_J": 0.0083424057344,
+    "layers": [
+      {
+        "name": "net.conv1",
+        "type": "conv",
+        "mac": 118013952,
+        "rate": -1.3405815874892553,
+        "nonzero_frac": 0.9999999945210043
+      },
+      {
+        "name": "net.layer1.0.conv1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.37614873703612944,
+        "nonzero_frac": 0.7705031895973595
+      },
+      {
+        "name": "net.layer1.0.conv2",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.13264954612630983,
+        "nonzero_frac": 0.6050477206829897
+      },
+      {
+        "name": "net.layer1.1.conv1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.4510235838135554,
+        "nonzero_frac": 0.8188483630404482
+      },
+      {
+        "name": "net.layer1.1.conv2",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.10557485815958532,
+        "nonzero_frac": 0.46320782803295285
+      },
+      {
+        "name": "net.layer2.0.conv1",
+        "type": "conv",
+        "mac": 57802752,
+        "rate": 0.517443134682581,
+        "nonzero_frac": 0.7562653254359089
+      },
+      {
+        "name": "net.layer2.0.conv2",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.10027411567028012,
+        "nonzero_frac": 0.4253798341179255
+      },
+      {
+        "name": "net.layer2.0.downsample.0",
+        "type": "conv",
+        "mac": 6422528,
+        "rate": 0.517443134682581,
+        "nonzero_frac": 0.7562653254359089
+      },
+      {
+        "name": "net.layer2.1.conv1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.18025471868305393,
+        "nonzero_frac": 0.5194958036371765
+      },
+      {
+        "name": "net.layer2.1.conv2",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.05171151364002932,
+        "nonzero_frac": 0.258080320159636
+      },
+      {
+        "name": "net.layer3.0.conv1",
+        "type": "conv",
+        "mac": 57802752,
+        "rate": 0.1844848544291651,
+        "nonzero_frac": 0.5071775926059857
+      },
+      {
+        "name": "net.layer3.0.conv2",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.0769912542527835,
+        "nonzero_frac": 0.35643503938302123
+      },
+      {
+        "name": "net.layer3.0.downsample.0",
+        "type": "conv",
+        "mac": 6422528,
+        "rate": 0.1844848544291651,
+        "nonzero_frac": 0.5071775926059857
+      },
+      {
+        "name": "net.layer3.1.conv1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.12320109674591986,
+        "nonzero_frac": 0.4600798262281717
+      },
+      {
+        "name": "net.layer3.1.conv2",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.0313830652698626,
+        "nonzero_frac": 0.1997637018725016
+      },
+      {
+        "name": "net.layer4.0.conv1",
+        "type": "conv",
+        "mac": 57802752,
+        "rate": 0.1188078591862802,
+        "nonzero_frac": 0.44656334650483903
+      },
+      {
+        "name": "net.layer4.0.conv2",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.027893354153808645,
+        "nonzero_frac": 0.18016741071428571
+      },
+      {
+        "name": "net.layer4.0.downsample.0",
+        "type": "conv",
+        "mac": 6422528,
+        "rate": 0.1188078591862802,
+        "nonzero_frac": 0.44656334650483903
+      },
+      {
+        "name": "net.layer4.1.conv1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.06746379768156893,
+        "nonzero_frac": 0.2050922443719756
+      },
+      {
+        "name": "net.layer4.1.conv2",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.03130366669587149,
+        "nonzero_frac": 0.18278738428361035
+      },
+      {
+        "name": "net.fc",
+        "type": "linear",
+        "mac": 5120,
+        "rate": 0.8017689664445856,
+        "nonzero_frac": 0.9451989368556701
+      }
+    ]
+  },
+  "student_kd": {
+    "T": 4,
+    "first_layer": "stem_conv",
+    "first_layer_mac": 2230272,
+    "total_mac_per_timestep": 1048973824,
+    "synaptic_operations": 255296906.6977663,
+    "mean_rate_mac_weighted": 0.06097408152406902,
+    "energy_J": 0.00024002646722798968,
+    "energy_J_first_layer_every_step": 0.00027080422082798966,
+    "same_arch_ann_energy_J": 0.0048252795904,
+    "layers": [
+      {
+        "name": "stem_conv",
+        "type": "conv",
+        "mac": 2230272,
+        "rate": -0.708285751271448,
+        "nonzero_frac": 1.0,
+        "T_x_rate": -2.833143005085792,
+        "analog_input": true
+      },
+      {
+        "name": "layers.0.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.0435920617957634,
+        "nonzero_frac": 0.0435920617957634,
+        "T_x_rate": 0.1743682471830536,
+        "analog_input": false
+      },
+      {
+        "name": "layers.0.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.03236513170156343,
+        "nonzero_frac": 0.03236513170156343,
+        "T_x_rate": 0.12946052680625372,
+        "analog_input": false
+      },
+      {
+        "name": "layers.1.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.0948891264171264,
+        "nonzero_frac": 0.09250605515344104,
+        "T_x_rate": 0.3795565056685056,
+        "analog_input": false
+      },
+      {
+        "name": "layers.1.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.03980840587591591,
+        "nonzero_frac": 0.03980840587591591,
+        "T_x_rate": 0.15923362350366363,
+        "analog_input": false
+      },
+      {
+        "name": "layers.2.conv1",
+        "type": "conv",
+        "mac": 35684352,
+        "rate": 0.11826930776470776,
+        "nonzero_frac": 0.11238075279098683,
+        "T_x_rate": 0.47307723105883104,
+        "analog_input": false
+      },
+      {
+        "name": "layers.2.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.040785347785049414,
+        "nonzero_frac": 0.040785347785049414,
+        "T_x_rate": 0.16314139114019766,
+        "analog_input": false
+      },
+      {
+        "name": "layers.2.shortcut.0",
+        "type": "conv",
+        "mac": 3964928,
+        "rate": 0.11826930776470776,
+        "nonzero_frac": 0.11238075279098683,
+        "T_x_rate": 0.47307723105883104,
+        "analog_input": false
+      },
+      {
+        "name": "layers.3.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.08625854252976697,
+        "nonzero_frac": 0.08070951920875223,
+        "T_x_rate": 0.3450341701190679,
+        "analog_input": false
+      },
+      {
+        "name": "layers.3.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.024793123009766126,
+        "nonzero_frac": 0.024793123009766126,
+        "T_x_rate": 0.0991724920390645,
+        "analog_input": false
+      },
+      {
+        "name": "layers.4.conv1",
+        "type": "conv",
+        "mac": 35684352,
+        "rate": 0.12061888369179731,
+        "nonzero_frac": 0.1081854824752918,
+        "T_x_rate": 0.48247553476718924,
+        "analog_input": false
+      },
+      {
+        "name": "layers.4.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.036347168675981936,
+        "nonzero_frac": 0.036347168675981936,
+        "T_x_rate": 0.14538867470392774,
+        "analog_input": false
+      },
+      {
+        "name": "layers.4.shortcut.0",
+        "type": "conv",
+        "mac": 3964928,
+        "rate": 0.12061888369179731,
+        "nonzero_frac": 0.1081854824752918,
+        "T_x_rate": 0.48247553476718924,
+        "analog_input": false
+      },
+      {
+        "name": "layers.5.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.05276112833613786,
+        "nonzero_frac": 0.05107006355435801,
+        "T_x_rate": 0.21104451334455143,
+        "analog_input": false
+      },
+      {
+        "name": "layers.5.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.03203871504110931,
+        "nonzero_frac": 0.03203871504110931,
+        "T_x_rate": 0.12815486016443725,
+        "analog_input": false
+      },
+      {
+        "name": "layers.6.conv1",
+        "type": "conv",
+        "mac": 35684352,
+        "rate": 0.10236762615020874,
+        "nonzero_frac": 0.09597682542387322,
+        "T_x_rate": 0.40947050460083495,
+        "analog_input": false
+      },
+      {
+        "name": "layers.6.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.04087676458528585,
+        "nonzero_frac": 0.04087676458528585,
+        "T_x_rate": 0.1635070583411434,
+        "analog_input": false
+      },
+      {
+        "name": "layers.6.shortcut.0",
+        "type": "conv",
+        "mac": 3964928,
+        "rate": 0.10236762615020874,
+        "nonzero_frac": 0.09597682542387322,
+        "T_x_rate": 0.40947050460083495,
+        "analog_input": false
+      },
+      {
+        "name": "layers.7.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.13867799546839055,
+        "nonzero_frac": 0.12378808069566329,
+        "T_x_rate": 0.5547119818735622,
+        "analog_input": false
+      },
+      {
+        "name": "layers.7.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.04149835988753515,
+        "nonzero_frac": 0.04149835988753515,
+        "T_x_rate": 0.1659934395501406,
+        "analog_input": false
+      },
+      {
+        "name": "fc",
+        "type": "linear",
+        "mac": 2560,
+        "rate": 0.28658207487506965,
+        "nonzero_frac": 0.7636014014175257,
+        "T_x_rate": 1.1463282995002786,
+        "analog_input": false
+      }
+    ],
+    "teacher_over_student": 34.756190976539045
+  },
+  "student_nokd": {
+    "T": 4,
+    "first_layer": "stem_conv",
+    "first_layer_mac": 2230272,
+    "total_mac_per_timestep": 1048973824,
+    "synaptic_operations": 253140649.22887108,
+    "mean_rate_mac_weighted": 0.06045908970377662,
+    "energy_J": 0.00023808583550598397,
+    "energy_J_first_layer_every_step": 0.000268863589105984,
+    "same_arch_ann_energy_J": 0.0048252795904,
+    "layers": [
+      {
+        "name": "stem_conv",
+        "type": "conv",
+        "mac": 2230272,
+        "rate": -0.708285751271448,
+        "nonzero_frac": 1.0,
+        "T_x_rate": -2.833143005085792,
+        "analog_input": true
+      },
+      {
+        "name": "layers.0.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.042081121084098366,
+        "nonzero_frac": 0.042081121084098366,
+        "T_x_rate": 0.16832448433639347,
+        "analog_input": false
+      },
+      {
+        "name": "layers.0.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.03944204641970904,
+        "nonzero_frac": 0.03944204641970904,
+        "T_x_rate": 0.15776818567883616,
+        "analog_input": false
+      },
+      {
+        "name": "layers.1.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.07544976539868578,
+        "nonzero_frac": 0.07319718050755623,
+        "T_x_rate": 0.3017990615947431,
+        "analog_input": false
+      },
+      {
+        "name": "layers.1.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.042619275498290664,
+        "nonzero_frac": 0.042619275498290664,
+        "T_x_rate": 0.17047710199316266,
+        "analog_input": false
+      },
+      {
+        "name": "layers.2.conv1",
+        "type": "conv",
+        "mac": 35684352,
+        "rate": 0.10199171323858311,
+        "nonzero_frac": 0.09497018143744143,
+        "T_x_rate": 0.40796685295433244,
+        "analog_input": false
+      },
+      {
+        "name": "layers.2.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.035581443665065604,
+        "nonzero_frac": 0.035581443665065604,
+        "T_x_rate": 0.14232577466026242,
+        "analog_input": false
+      },
+      {
+        "name": "layers.2.shortcut.0",
+        "type": "conv",
+        "mac": 3964928,
+        "rate": 0.10199171323858311,
+        "nonzero_frac": 0.09497018143744143,
+        "T_x_rate": 0.40796685295433244,
+        "analog_input": false
+      },
+      {
+        "name": "layers.3.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.07984031534889666,
+        "nonzero_frac": 0.07563265557771363,
+        "T_x_rate": 0.3193612613955866,
+        "analog_input": false
+      },
+      {
+        "name": "layers.3.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.028406344353060834,
+        "nonzero_frac": 0.028406344353060834,
+        "T_x_rate": 0.11362537741224334,
+        "analog_input": false
+      },
+      {
+        "name": "layers.4.conv1",
+        "type": "conv",
+        "mac": 35684352,
+        "rate": 0.11560437295651572,
+        "nonzero_frac": 0.1058943705003408,
+        "T_x_rate": 0.4624174918260629,
+        "analog_input": false
+      },
+      {
+        "name": "layers.4.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.030885376174171423,
+        "nonzero_frac": 0.030885376174171423,
+        "T_x_rate": 0.12354150469668569,
+        "analog_input": false
+      },
+      {
+        "name": "layers.4.shortcut.0",
+        "type": "conv",
+        "mac": 3964928,
+        "rate": 0.11560437295651572,
+        "nonzero_frac": 0.1058943705003408,
+        "T_x_rate": 0.4624174918260629,
+        "analog_input": false
+      },
+      {
+        "name": "layers.5.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.05543876502992673,
+        "nonzero_frac": 0.05376395160603221,
+        "T_x_rate": 0.22175506011970691,
+        "analog_input": false
+      },
+      {
+        "name": "layers.5.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.026461044666439466,
+        "nonzero_frac": 0.026461044666439466,
+        "T_x_rate": 0.10584417866575786,
+        "analog_input": false
+      },
+      {
+        "name": "layers.6.conv1",
+        "type": "conv",
+        "mac": 35684352,
+        "rate": 0.102046908947133,
+        "nonzero_frac": 0.09578387923873222,
+        "T_x_rate": 0.408187635788532,
+        "analog_input": false
+      },
+      {
+        "name": "layers.6.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.04029431831494419,
+        "nonzero_frac": 0.04029431831494419,
+        "T_x_rate": 0.16117727325977677,
+        "analog_input": false
+      },
+      {
+        "name": "layers.6.shortcut.0",
+        "type": "conv",
+        "mac": 3964928,
+        "rate": 0.102046908947133,
+        "nonzero_frac": 0.09578387923873222,
+        "T_x_rate": 0.408187635788532,
+        "analog_input": false
+      },
+      {
+        "name": "layers.7.conv1",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.1663148290395757,
+        "nonzero_frac": 0.1414568977911732,
+        "T_x_rate": 0.6652593161583028,
+        "analog_input": false
+      },
+      {
+        "name": "layers.7.conv2",
+        "type": "conv",
+        "mac": 71368704,
+        "rate": 0.04633019843763313,
+        "nonzero_frac": 0.04633019843763313,
+        "T_x_rate": 0.1853207937505325,
+        "analog_input": false
+      },
+      {
+        "name": "fc",
+        "type": "linear",
+        "mac": 2560,
+        "rate": 0.31221440127215433,
+        "nonzero_frac": 0.7821262886597938,
+        "T_x_rate": 1.2488576050886173,
+        "analog_input": false
+      }
+    ],
+    "teacher_over_student": 35.039487824509095
+  },
+  "student_conv": {
+    "T": 64,
+    "first_layer": "stem_conv",
+    "first_layer_mac": 118013952,
+    "total_mac_per_timestep": 1813566464,
+    "synaptic_operations": 8124715749.059897,
+    "mean_rate_mac_weighted": 0.07487157294191836,
+    "energy_J": 0.007855108353353908,
+    "energy_J_first_layer_every_step": 0.04205555164295391,
+    "same_arch_ann_energy_J": 0.0083424057344,
+    "layers": [
+      {
+        "name": "stem_conv",
+        "type": "conv",
+        "mac": 118013952,
+        "rate": NaN,
+        "T_x_rate": NaN,
+        "analog_input": true
+      },
+      {
+        "name": "blocks.0.convs.0",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.1613894672261372,
+        "T_x_rate": 10.32892590247278,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.0.convs.1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.10533432459495154,
+        "T_x_rate": 6.7413967740768985,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.1.convs.0",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.1610400991923378,
+        "T_x_rate": 10.30656634830962,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.1.convs.1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.08324336059364851,
+        "T_x_rate": 5.3275750779935045,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.2.convs.0",
+        "type": "conv",
+        "mac": 57802752,
+        "rate": 0.15480842672195932,
+        "T_x_rate": 9.907739310205397,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.2.down",
+        "type": "conv",
+        "mac": 6422528,
+        "rate": 0.15480842672195932,
+        "T_x_rate": 9.907739310205397,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.2.convs.1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.0850074180893564,
+        "T_x_rate": 5.4404747577188095,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.3.convs.0",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.09664718907230055,
+        "T_x_rate": 6.185420100627235,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.3.convs.1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.040781584646785586,
+        "T_x_rate": 2.6100214173942775,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.4.convs.0",
+        "type": "conv",
+        "mac": 57802752,
+        "rate": 0.08209803444196018,
+        "T_x_rate": 5.254274204285451,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.4.down",
+        "type": "conv",
+        "mac": 6422528,
+        "rate": 0.08209803444196018,
+        "T_x_rate": 5.254274204285451,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.4.convs.1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.050938691039499724,
+        "T_x_rate": 3.2600762265279823,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.5.convs.0",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.06989842262966317,
+        "T_x_rate": 4.473499048298443,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.5.convs.1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.024215636475071665,
+        "T_x_rate": 1.5498007344045865,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.6.convs.0",
+        "type": "conv",
+        "mac": 57802752,
+        "rate": 0.057248135660413486,
+        "T_x_rate": 3.663880682266463,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.6.down",
+        "type": "conv",
+        "mac": 6422528,
+        "rate": 0.057248135660413486,
+        "T_x_rate": 3.663880682266463,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.6.convs.1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.017333310458526194,
+        "T_x_rate": 1.1093318693456764,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.7.convs.0",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.020627447313292264,
+        "T_x_rate": 1.3201566280507049,
+        "analog_input": false
+      },
+      {
+        "name": "blocks.7.convs.1",
+        "type": "conv",
+        "mac": 115605504,
+        "rate": 0.018240841208019935,
+        "T_x_rate": 1.1674138373132759,
+        "analog_input": false
+      },
+      {
+        "name": "fc",
+        "type": "linear",
+        "mac": 5120,
+        "rate": 0.0611016609764734,
+        "T_x_rate": 3.9105063024942974,
+        "analog_input": false
+      }
+    ],
+    "source_ann": {
+      "total_mac": 1813566464,
+      "energy_J": 0.0083424057344,
+      "layers": [
+        {
+          "name": "net.conv1",
+          "type": "conv",
+          "mac": 118013952,
+          "rate": -1.3405815874892553,
+          "nonzero_frac": 0.9999999945210043
+        },
+        {
+          "name": "net.layer1.0.conv1",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.3761683915900429,
+          "nonzero_frac": 0.7704642688663739
+        },
+        {
+          "name": "net.layer1.0.conv2",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.13267340605222977,
+          "nonzero_frac": 0.6050621913955659
+        },
+        {
+          "name": "net.layer1.1.conv1",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.4510449758639575,
+          "nonzero_frac": 0.8188818061454608
+        },
+        {
+          "name": "net.layer1.1.conv2",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.10560086204036472,
+          "nonzero_frac": 0.4632420436763623
+        },
+        {
+          "name": "net.layer2.0.conv1",
+          "type": "conv",
+          "mac": 57802752,
+          "rate": 0.5175153364145731,
+          "nonzero_frac": 0.7562966872074216
+        },
+        {
+          "name": "net.layer2.0.conv2",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.10028551571429956,
+          "nonzero_frac": 0.425378050704818
+        },
+        {
+          "name": "net.layer2.0.downsample.0",
+          "type": "conv",
+          "mac": 6422528,
+          "rate": 0.5175153364145731,
+          "nonzero_frac": 0.7562966872074216
+        },
+        {
+          "name": "net.layer2.1.conv1",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.1802730039081769,
+          "nonzero_frac": 0.5195062698887545
+        },
+        {
+          "name": "net.layer2.1.conv2",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.05171540670158118,
+          "nonzero_frac": 0.25805616189774877
+        },
+        {
+          "name": "net.layer3.0.conv1",
+          "type": "conv",
+          "mac": 57802752,
+          "rate": 0.18452818894890136,
+          "nonzero_frac": 0.507240476409636
+        },
+        {
+          "name": "net.layer3.0.conv2",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.07699859478063395,
+          "nonzero_frac": 0.356395705672733
+        },
+        {
+          "name": "net.layer3.0.downsample.0",
+          "type": "conv",
+          "mac": 6422528,
+          "rate": 0.18452818894890136,
+          "nonzero_frac": 0.507240476409636
+        },
+        {
+          "name": "net.layer3.1.conv1",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.12320465079479131,
+          "nonzero_frac": 0.46005010815537556
+        },
+        {
+          "name": "net.layer3.1.conv2",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.031388637007169026,
+          "nonzero_frac": 0.19976892883442038
+        },
+        {
+          "name": "net.layer4.0.conv1",
+          "type": "conv",
+          "mac": 57802752,
+          "rate": 0.11882253208433698,
+          "nonzero_frac": 0.4465910510467073
+        },
+        {
+          "name": "net.layer4.0.conv2",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.02790776359756918,
+          "nonzero_frac": 0.1802116097727751
+        },
+        {
+          "name": "net.layer4.0.downsample.0",
+          "type": "conv",
+          "mac": 6422528,
+          "rate": 0.11882253208433698,
+          "nonzero_frac": 0.4465910510467073
+        },
+        {
+          "name": "net.layer4.1.conv1",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.06747927395688388,
+          "nonzero_frac": 0.20510399681779928
+        },
+        {
+          "name": "net.layer4.1.conv2",
+          "type": "conv",
+          "mac": 115605504,
+          "rate": 0.03132014431662531,
+          "nonzero_frac": 0.18283270105722702
+        },
+        {
+          "name": "net.fc",
+          "type": "linear",
+          "mac": 5120,
+          "rate": 0.8019304728171526,
+          "nonzero_frac": 0.9451538337628866
+        }
+      ]
+    },
+    "teacher_over_student": 1.0620357300148546
+  }
+}

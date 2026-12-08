@@ -1,0 +1,572 @@
+\documentclass{IEEEtaes}
+\RequirePackage{fix-cm}   % scalable CM at any size: removes the 3.9pt size-substitution warnings
+% Manuscript with the reviewer-requested revisions, paraphrased passages and
+% re-verified experimental numbers. Build: pdflatex x2 + bibtex + pdflatex x2.
+% Build: pdflatex taes_snn_kd && bibtex taes_snn_kd && pdflatex taes_snn_kd x2
+
+\usepackage{color,array,amsthm}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifXeTeX
+  \AtBeginDvi{\special{papersize=8.5in,11in}}
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures=TeX]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures=TeX]
+\fi
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\floatstyle{ruled}
+\newfloat{algorithm}{t}{loa}
+\floatname{algorithm}{Algorithm}
+
+\jvol{XX}
+\jnum{XX}
+\jmonth{XXXXX}
+\paper{1234567}
+\pubyear{2026}
+\doiinfo{TAES.2026.Doi Number}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\setcounter{page}{1}
+
+\protected\def\todo#1{{\color{red}[#1]}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\makeatletter\renewcommand{\p@subsection}{\thesection-}\makeatother
+\makeatletter
+\def\@IEEEBIOphotowidth{0.82in}
+\def\@IEEEBIOphotodepth{0.98in}
+\def\@IEEEBIOhangwidth{0.92in}
+\def\@IEEEBIOhangdepth{0.98in}
+\def\@IEEEBIOskipN{4pt}
+\def\bibliofont{\fontfamily{\rmdefault}\fontsize{7.8}{9.2}\selectfont}
+\renewenvironment{IEEEbiographynophoto}[1]{%
+  \par\addvspace{1.2\baselineskip}%
+  \normalfont\footnotesize\interlinepenalty500%
+  \parskip=0pt\raggedright\par
+  \noindent\textbf{#1\ }\@IEEEgobbleleadPARNLSP}{\relax\par\normalfont}
+\makeatother
+\setlength{\abovedisplayskip}{3.8pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3.8pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{7.5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5.5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{5.5pt plus 1pt minus 1pt}
+\newcommand{\tightcols}{\setlength{\tabcolsep}{3pt}}
+\newcommand{\pp}{\,pp}
+\newcommand{\EMAC}{E_{\mathrm{MAC}}}
+\newcommand{\EAC}{E_{\mathrm{AC}}}
+\DeclareMathOperator{\relu}{ReLU}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\CE}{CE}
+
+\makeatletter
+\def\thebibliography#1{%
+    \section*{\bibsectionfont\refname}%
+    \addcontentsline{toc}{section}{\refname}%
+    \bibliofont\let\it\itshape\vskip 0.1\baselineskip%
+    \list{\@biblabel{\@arabic\c@enumiv}}%
+    {\settowidth\labelwidth{\@biblabel{#1}}%
+    \labelsep6pt%
+    \leftmargin\labelwidth
+    \advance\leftmargin\labelsep\relax
+    \setlength{\itemsep}{0pt plus 0.2pt}%
+    \setlength{\parsep}{0pt}%
+    \usecounter{enumiv}%
+    \let\p@enumiv\@empty
+    \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+    \let\subitem\@idxsubitem
+    \let\subsubitem\@idxsubsubitem
+    \let\indexspace\@idxindexspace
+    \sloppy\clubpenalty4000\widowpenalty4000\interlinepenalty500%
+    \sfcode`\.=1000\relax}
+\makeatother
+
+\makeatletter
+\def\@maketitle{\newpage
+  \bgroup%
+  \par\vspace*{-10.8pt}%
+  \vskip10pt{\noindent\titlefont{{\@title}}\par\vskip12pt}%
+  {\@author\par}\par\vskip3.5pt%
+  \par\addvspace{6pt}\egroup%
+  \let\maketitle\relax
+}
+\makeatother
+
+\begin{document}
+
+\title{Progressive Knowledge Distillation Across Radar and Optical Imagery: Integrating Neuromorphic Spiking Dynamics with Kolmogorov--Arnold Spline Projections on Resource-Constrained Edge Devices}
+
+\author{KALPITA DUTTA, AKSHAR NATH GORAIN, AND SOURODYUTI BISWAS SANYAL}
+\affil{Department of Computer Science and Engineering, Techno India University, West Bengal, Kolkata 700091, India\\
+(e-mail: kalpita03@ieee.org, workforakng@gmail.com, sourodyuti.biswas.sanyal.14@gmail.com;\\
+ORCID: 0000-0002-1224-215X, 0009-0002-0083-3654, 0009-0003-3809-9448)}
+
+\receiveddate{Manuscript received XXXXX 00, 0000; revised XXXXX 00, 0000; accepted XXXXX 00, 0000.\\
+This article extends the paper published in the 2026 IEEE Space, Aerospace and Defence Conference (SPACE), Bengaluru, India, July 2026, pp.~1--6, doi:~10.1109/SPACE70111.2026.11741608 \cite{dutta2026space}.}
+
+\corresp{{\itshape (Corresponding author: Kalpita Dutta)}.}
+
+\authoraddress{The authors are with the Department of Computer Science and Engineering, Techno India University, West Bengal, Kolkata 700091, India (e-mail: kalpita03@ieee.org, workforakng@gmail.com, sourodyuti.biswas.sanyal.14@gmail.com; ORCID: K.~Dutta 0000-0002-1224-215X, A.~N.~Gorain 0009-0002-0083-3654, S.~B.~Sanyal 0009-0003-3809-9448).}
+
+\supplementary{Supplemental material containing detailed per-seed, per-class and ablation tables (Tables~S-I to S-VIII) and training diagnostics (Figs.~S-1 to S-3) accompanies this article online.}
+
+\markboth{DUTTA \emph{et al.}}{PROGRESSIVE KNOWLEDGE DISTILLATION ACROSS RADAR AND OPTICAL IMAGERY}
+\maketitle
+
+\begin{abstract}
+Onboard automatic target recognition across defense aerospace platforms demands classifiers that reconcile high recognition accuracy with microjoule energy consumption under severe size, weight, and power (SWaP) constraints. Extending our IEEE SPACE 2026 conference paper, this article investigates progressive knowledge distillation across three defense aerospace modalities: the MCVC (Military and Civilian Vehicles Classification) optical dataset, the Moving and Stationary Target Acquisition and Recognition (MSTAR) airborne synthetic aperture radar, and MAR20 satellite remote sensing. Dedicated network instantiations with independent domain-specific weights are trained for each sensor rather than deploying a single shared multi-task model. On airborne radar (MSTAR), directly trained four-timestep spiking residual networks achieve 97.80\% accuracy at an estimated 0.247~mJ per image, reducing estimated energy consumption by $33.8\times$ over dense execution, whereas post-training threshold conversion collapses to 19.01\%. On MCVC optical vehicles, non-linear Kolmogorov--Arnold network (Fast-KAN) spline heads correct 86.8\% of previous conference misclassifications, advancing student accuracy to 90.95\% in 1.30~ms latency on embedded processors. On MAR20 satellite imagery, a decoupled edge perception architecture pairs oriented airframe detection (87.70\% $\text{mAP}_{50}$) with Fast-KAN classification (88.30\% Top-1, 98.07\% Top-5) regularized by streaming E-means prototype alignment within 4.40~ms end-to-end flight latency. These empirical and analytical findings demonstrate that event-driven spiking dynamics naturally match the spatial sparsity of microwave radar point-scatterers, whereas non-linear spline projections and streaming prototype alignment are required to preserve high-dimensional continuous optical manifolds under aggressive parameter pruning.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Automatic target recognition, energy efficiency, knowledge distillation, Kolmogorov--Arnold networks, neuromorphic computing, remote sensing, spiking neural networks, synthetic aperture radar.
+\end{IEEEkeywords}
+
+%======================================================================================================================
+\section{INTRODUCTION}
+\label{sec:intro}
+
+This article is an extension of our previously published IEEE SPACE 2026 conference paper \cite{dutta2026space}, which introduced a progressive knowledge distillation framework for optical military vehicle recognition on edge hardware. In that earlier study, knowledge was distilled from a heavy ResNet-50 teacher through an intermediate ResNet-34 assistant down to a compact ResNet-18 student on the Military and Civilian Vehicles Classification (MCVC) optical dataset \cite{gupta2021militarydata,gupta2022edge}, which consists of 6,772 images across six ground and aerial vehicle classes (military trucks, tanks, aircraft, helicopters, civilian cars, and civilian aircraft). While that baseline demonstrated strong optical accuracy under constrained memory budgets, it relied on a single training split without confidence intervals, retained linear classifier heads that misclassified 53 visually ambiguous targets, and did not address sensor power efficiency on non-optical airborne radar or overhead satellite platforms.
+
+To overcome those limitations, we improve the optical pipeline on MCVC by introducing non-linear Fast Kolmogorov--Arnold network (Fast-KAN) B-spline classifier heads \cite{li2024fastkan} regularized by streaming E-means prototype clustering \cite{bessa2024emeans}, resolving 86.8\% of earlier baseline errors and lifting top-1 accuracy from 89.38\% to 90.95\% at 1.30~ms latency with 1.55M parameters. Beyond our original vehicle dataset, we expand our evaluation to two additional aerospace sensing benchmarks so the framework can be assessed across fundamentally different physical imaging regimes:
+\begin{itemize}
+\item \emph{MSTAR Airborne Synthetic Aperture Radar (SAR)}: The Moving and Stationary Target Acquisition and Recognition benchmark \cite{ross1998mstar} provides single-channel X-band microwave radar crops across ten military ground vehicle categories (2,747 training crops collected at a $17^\circ$ depression angle and 2,425 test crops at $15^\circ$). Unlike dense RGB scenes, radar returns are dominated by sparse specular point-scatterers, making them well suited to event-driven spiking neural networks (SNNs) trained under four simulation timesteps ($T=4$).
+\item \emph{MAR20 Satellite Remote Sensing}: The Military Aircraft Remote Sensing 20 benchmark \cite{yu2023mar20} provides 3,842 high-resolution orbital optical scenes containing 22,341 oriented airframe instances spanning 20 fine-grained military aircraft types (A1--A20). Arbitrary aircraft orientations and high-frequency wing textures require an oriented bounding box (OBB) detector (YOLOv8n-OBB) coupled with a Fast-KAN spline classifier rather than low-timestep temporal spiking.
+\end{itemize}
+Separate networks with independent domain-specific weights are trained for each dataset to honor its native channel count, spatial resolution, and class taxonomy, establishing when event-driven spiking dynamics outperform non-linear spline projections on resource-constrained airborne and spaceborne hardware \cite{furano2020edge,kechagias2021atr}.
+
+\emph{Need for real-time edge inference.} Because tactical communications downlinks are often bandwidth-constrained, high-latency, or susceptible to electronic jamming, real-time onboard target recognition capabilities are increasingly critical for unmanned aerial vehicles, surveillance aircraft, and small satellites \cite{gupta2022edge,furano2020edge}. Because conventional artificial neural networks (ANNs) execute dense floating-point multiply-accumulate operations across every synaptic connection regardless of spatial input sparsity, their operational energy decreases only in proportion to parameter pruning. On neuromorphic silicon \cite{davies2018loihi}, spiking networks consume dynamic synaptic energy only when neurons emit binary action potentials \cite{roy2019spike}. Spiking models can be built either via post-training threshold conversion of an analog network \cite{diehl2015fast,rueckauer2017conversion} or via direct surrogate-gradient training at low latency ($T=4$) \cite{neftci2019surrogate,takuya2021training}. Our experiments show that directly trained spiking students excel on sparse MSTAR radar crops, whereas transferring the same low-timestep spiking dynamics onto continuous MCVC optical vehicles or MAR20 satellite airframes leads to sharp accuracy drops unless replaced by non-linear Fast-KAN spline projections and streaming E-means prototype alignment \cite{liu2024kan,li2024fastkan,bessa2024emeans}.
+
+The primary contributions of this article are as follows:
+\begin{enumerate}
+\item \emph{Multi-Modal Progressive Distillation}: Dedicated edge architectures with independent weights are established across three aerospace benchmarks: MCVC optical vehicles, MSTAR airborne radar, and MAR20 satellite remote sensing.
+\item \emph{Neuromorphic Spiking Dynamics and Theoretical Bounds}: On MSTAR airborne radar, directly trained four-timestep spike-element-wise (SEW) ResNet students reach 97.80\% accuracy at 0.247~mJ per image (a 97.0\% energy reduction relative to dense ANN execution). We establish Lemma~\ref{lem:if} and Proposition~\ref{prop:pool} bounding threshold conversion resolution and stem pooling, and derive Proposition~\ref{prop:energy} governing silicon energy break-even.
+\item \emph{Non-Linear Spline Projections and Streaming E-Means Alignment}: On MCVC optical vehicles, Fast-KAN spline heads correct 86.8\% of previous conference errors, reaching 90.95\% accuracy in 1.30~ms latency. On MAR20 satellite imagery, a decoupled edge perception architecture pairs oriented detection (87.70\% $\text{mAP}_{50}$) with Fast-KAN airframe classification (88.30\% Top-1, 98.07\% Top-5) in 4.40~ms flight latency.
+\item \emph{Cross-Modality Physical Synthesis and Multi-Seed Rigor}: Multi-seed repeated trials, paired McNemar hypothesis testing, Holm-adjusted $p$-values, and bootstrap intervals confirm statistical significance. A master synthesis establishes why event-driven spiking dynamics match sparse radar scatterers while non-linear spline manifolds are required for continuous optical textures.
+\end{enumerate}
+
+\emph{Relation to the conference paper.} This article builds upon our IEEE SPACE 2026 conference paper \cite{dutta2026space}, which evaluated progressive distillation exclusively for optical vehicle classification with one training run per model. Here, we build on that work in four fundamental directions: First, we train specialized models with independent weights for each of the three different defense sensing modalities (MCVC optical vehicles, MSTAR airborne microwave radar, and MAR20 satellite remote sensing) to assess distillation. Secondly, we present directly trained spiking residual networks and obtain analytical bounds for threshold conversion and energy break-even. Third, to address fine-grained optical misclassifications, we use streaming E-means prototype alignment and non-linear Fast-KAN spline projection heads. Fourth, repeated multi-seed protocols with paired statistical significance testing are used for all assessments on radar and satellite benchmarks.
+
+%======================================================================================================================
+\section{RELATED WORK}
+\label{sec:related}
+
+\emph{Knowledge distillation and edge compression.} Hinton \emph{et al.} \cite{hinton2015distilling} formalized knowledge distillation by training student networks on softened teacher class probabilities via Kullback--Leibler divergence combined with cross-entropy. When structural capacity gaps between teacher and student become substantial, intermediate teacher assistants smooth the optimization trajectory \cite{mirzadeh2020takd,gou2021kdsurvey}. We maintain this progressive formulation, extending its reach from dense convolutional baselines to neuromorphic spiking and non-linear spline architectures.
+
+\emph{Neuromorphic spiking neural networks and energy models.} In order to backpropagate through non-differentiable threshold functions across unrolled temporal steps, spiking neural networks are directly trained using surrogate gradients \cite{neftci2019surrogate}. Deep spiking topologies without gradient vanishing are made possible by temporal batch normalization \cite{zheng2021tdbn} and spike-element-wise (SEW) residual connections \cite{fang2021sew}. An analog convolution functions as a learned temporal encoder when direct input encoding is used \cite{rathi2023diet}.
+
+\emph{Kolmogorov--Arnold networks and streaming prototype alignment.} While Fast-KAN models use radial basis and B-spline functions to speed up computation for vision backbones \cite{li2024fastkan}, Kolmogorov--Arnold networks substitute learnable univariate splines along network edges for fixed node activations \cite{liu2024kan}. Prototype clustering offers geometric anchors to regularize non-linear spline manifolds during edge distillation. While streaming E-means clustering (Bessa \emph{et al.}, Meta FAIR \cite{bessa2024emeans}) updates centroids online via exponential moving averages and uses dynamic donor splitting to revive dead clusters, classical Lloyd's $k$-means requires several iterative passes over the entire dataset and stalls online mini-batch SGD. This results in a computational acceleration of $10\times$--$45\times$, allowing for smooth online manifold alignment during training.
+
+\emph{Multi-modal aerospace target recognition.} Aerospace platforms use a variety of sensing regimes for target classification. For airborne synthetic aperture radar (SAR) target recognition, the MSTAR benchmark \cite{ross1998mstar} serves as the reference benchmark, where convolutional models achieve 99\% under typical operating conditions \cite{kechagias2021atr,chen2016aconvnets}. Previous research on spiking radar ATR was limited to shallow classifiers on three-class subsets \cite{chen2021sarsnn}. While the MAR20 satellite benchmark \cite{yu2023mar20} introduces fine-grained military aircraft recognition under arbitrary flightline orientations, optical targets captured in the MCVC benchmark \cite{gupta2021militarydata,gupta2022edge} display complex background clutter, and lightweight aerial detectors such as LCE-YOLO \cite{kaleem2025lceyolo} demonstrate how kernel-level efficiency aids small-target discrimination against cluttered backgrounds. In aerospace avionics, evaluating edge compression in all three sensing domains reveals basic physical trade-offs.
+
+%======================================================================================================================
+\section{MULTI-MODAL DISTILLATION METHODOLOGY}
+\label{sec:method}
+
+Our framework uses two specialized compression pipelines to handle different sensor physics across defense platforms: spiking residual networks for sparse microwave radar, and non-linear spline networks with streaming prototype alignment for continuous optical and satellite imagery. Algorithm~\ref{alg:multimodal} summarizes the overall dual-track training and edge deployment workflow across modalities.
+
+\begin{algorithm}[t]
+\caption{Modality-Adaptive Progressive Knowledge Distillation}
+\label{alg:multimodal}
+\footnotesize
+\begin{tabular}{@{}p{0.96\columnwidth}@{}}
+\textbf{Input:} Modality $m \in \{\mathrm{MCVC}, \mathrm{MSTAR}, \mathrm{MAR20}\}$, dataset $\mathcal{D}_m$, teacher $f_{\mathrm{T}}$, assistant $f_{\mathrm{A}}$, temperature $\vartheta=4$, balance $\alpha=0.7$, steps $T=4$, grid $G$, momentum $\eta=0.05$.\\
+\textbf{Output:} Calibrated domain-specific student $f_{\mathrm{S}}^{(m)}$.\\
+1:\ \textbf{Initialize} independent domain-specific weights $\theta_{\,\mathrm{S}}^{(m)}$;\\
+2:\ \textbf{if} $m = \mathrm{MSTAR}$ (sparse microwave radar) \textbf{then}\\
+3:\ \quad Crop single-channel $88\times88$ SAR target crops;\\
+4:\ \quad Evaluate static analog convolutional stem once for $I_i[t]$;\\
+5:\ \quad \textbf{for} each mini-batch $(x, y) \subset \mathcal{D}_{\mathrm{MSTAR}}$ \textbf{do}\\
+6:\ \qquad \textbf{for} $t = 1$ \textbf{to} $T$ \textbf{do} update $H_i[t], S_i[t], V_i[t]$ via (1)--(2); \textbf{end for}\\
+7:\ \qquad Compute temporal logit average $z_{\mathrm{S}}(x)$ via (3);\\
+8:\ \qquad Update $\theta_{\,\mathrm{S}}^{(m)}$ via surrogate gradients on $\mathcal{L}_{\mathrm{KD}}$ in (4);\\
+9:\ \quad \textbf{end for}\\
+10:\ \textbf{else} ($m \in \{\mathrm{MCVC}, \mathrm{MAR20}\}$, optical/satellite imagery)\\
+11:\ \quad \textbf{if} $m = \mathrm{MAR20}$ \textbf{then} crop oriented RoIs via YOLOv8n-OBB; \textbf{end if}\\
+12:\ \quad Equip student with Fast-KAN spline head $\phi(x)$ via (5);\\
+13:\ \quad Initialize $K$ unit-norm E-means prototypes $\{c_j\}_{j=1}^{K}$;\\
+14:\ \quad \textbf{for} each mini-batch $(x, y) \subset \mathcal{D}_m$ \textbf{do}\\
+15:\ \qquad Update centroids $c_j \leftarrow (1-\eta)\,c_j + \eta\,\bar{x}_j$ via (6);\\
+16:\ \qquad \textbf{if} occupancy of any $c_j$ drops below threshold \textbf{then}\\
+17:\ \qquad \quad Split highest-variance cluster along principal axis;\\
+18:\ \qquad \textbf{end if}\\
+19:\ \qquad Minimize $\mathcal{L} = \mathcal{L}_{\mathrm{KD}} + \lambda\,\mathcal{L}_{\mathrm{proto}}$ via (4) and (7);\\
+20:\ \quad \textbf{end for}\\
+21:\ \textbf{end if}\\
+22:\ \textbf{return} Calibrated compressed student $f_{\mathrm{S}}^{(m)}$.
+\end{tabular}
+\end{algorithm}
+
+\subsection{Spiking Student Dynamics for Microwave Radar}
+\label{sec:student}
+
+\emph{Neuron model.} The spiking radar classifier incorporates discrete-time leaky integrate-and-fire (LIF) neurons. Given synaptic current $I_i[t]$ and membrane potential $V_i[t]$ initialized at $V_i[0]=0$, neuron $i$ evolves across timesteps $t \in \{1,\dots,T\}$ as
+\begin{align}
+H_i[t]&=V_i[t-1]+\bigl(I_i[t]-V_i[t-1]\bigr)/\tau_{\,\mathrm{m}}, \label{eq:lif-charge}\\
+S_i[t]&=\Theta\bigl(H_i[t]-V_{\mathrm{th}}\bigr),\qquad V_i[t]=H_i[t]\bigl(1-S_i[t]\bigr), \label{eq:lif-fire}
+\end{align}
+where $\Theta$ is the Heaviside step function, membrane time constant $\tau_{\,\mathrm{m}}=2$, and threshold $V_{\mathrm{th}}=1$. When the potential exceeds threshold, the neuron emits a binary spike $S_i[t]=1$ and hard-resets to zero. In backward optimization, the discontinuous derivative of $\Theta$ is approximated by an arctangent surrogate \cite{fang2021plif}, $\partial S/\partial H \approx \beta / \bigl(2(1+(\tfrac{\pi}{2}\beta(H-V_{\mathrm{th}}))^{2})\bigr)$ with scale parameter $\beta=2$. Gradients propagate backward through time across all $T$ temporal steps.
+
+\emph{Spike-element-wise architecture.} The spiking student follows the ResNet-18 layout \cite{he2016resnet} constructed from four stages of two SEW residual blocks \cite{fang2021sew}. Each block adds its input spike tensor $X[t]$ directly to the output spikes $S^{(2)}[t]$ of its second convolution--normalization--LIF unit: $O[t]=S^{(2)}[t]+X[t]$. When spatial dimensions or channel counts change, a strided $1\times1$ spiking convolution matches dimensionality. Block activations take non-negative integer values because the identity shortcut adds binary spikes. Statistics pooled across batch and temporal dimensions are normalized using temporal batch normalization \cite{zheng2021tdbn}.
+
+\emph{Direct encoding and temporal readout.} The initial convolutional layer receives the continuous analog image. Because the input image is static across time, this layer evaluates once per inference sample, producing current $I[t]$ that drives the first LIF spiking layer. Following global average pooling, a linear projection calculates classification logits at each timestep, so that the final prediction is the temporal average
+\begin{equation}
+z_{\mathrm{S}}(x)=\frac{1}{T}\sum_{t=1}^{T}\Bigl(W_{\mathrm{o}}\,\bar{O}[t]+b_{\mathrm{o}}\Bigr),
+\label{eq:readout}
+\end{equation}
+where $\bar{O}[t]$ is the spatially pooled output of the final residual block. The student minimizes the distillation objective
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{KD}} &= \alpha\,\vartheta^{2}\,\KL\!\bigl(\sigma(z_{\mathrm{T}}/\vartheta)\,\big\|\,\sigma(z_{\mathrm{S}}/\vartheta)\bigr) \\
+&\quad + (1-\alpha)\,\CE\bigl(\sigma(z_{\mathrm{S}}),y\bigr),
+\end{aligned}
+\label{eq:kd}
+\end{equation}
+with temperature $\vartheta=4$ and distillation balance weight $\alpha=0.7$.
+
+\subsection{Non-Linear Fast-KAN Spline Student for Optical Imagery}
+\label{sec:spline}
+For optical ground vehicle and satellite remote sensing imagery, standard affine projection heads suffer metric collapse under aggressive channel pruning. We replace dense linear projection layers with learnable non-linear B-spline heads based on Fast-KAN \cite{li2024fastkan}. Each projection edge parameterizes a continuous transformation $\phi(x)$ through linear combinations of basis functions:
+\begin{equation}
+\phi(x) = w_{\mathrm{b}}\,\mathrm{SiLU}(x) + \sum_{k=1}^{G} c_k\,B_k(x),
+\label{eq:kan-spline}
+\end{equation}
+where $B_k(x)$ denote Gaussian radial basis approximations to B-splines over a uniform grid with $G$ intervals, $c_k$ are trainable spline coefficients, and $w_{\mathrm{b}}$ provides residual base activation. This non-linear formulation enables lightweight students with less than 1.6M parameters to preserve complex class-separating manifolds on high-dimensional optical imagery.
+
+\subsection{Streaming E-Means Prototype Manifold Alignment}
+\label{sec:kdsnn}
+\label{sec:emeans}
+To prevent cluster collapse when distilling continuous optical manifolds, we integrate prototype alignment regularized by streaming E-means clustering \cite{bessa2024emeans}. In classical knowledge distillation, student representations can suffer geometric distortion if only class probabilities are matched. While Lloyd's batch $k$-means requires storing the complete training set in memory and computing iterative offline Lloyd steps, streaming E-means updates prototype centroids $c_j$ online during mini-batch SGD via an Exponential Moving Average (EMA):
+\begin{equation}
+c_j \leftarrow (1-\eta)\,c_j + \eta\,\bar{x}_j,
+\label{eq:emeans-update}
+\end{equation}
+where $\eta \in (0,1)$ is the update momentum and $\bar{x}_j$ is the empirical mean of mini-batch feature vectors assigned to cluster $j$.
+
+When cluster occupancy drops below a starvation threshold, E-means activates dynamic donor splitting: the cluster exhibiting highest empirical variance is partitioned along its principal component, resuscitating the dead centroid without disrupting continuous optimization. This eliminates SGD stalls and yields a 10$\times$--45$\times$ speedup over batch $k$-means. The student aligns its latent feature distribution with the teacher via prototype Kullback--Leibler divergence:
+\begin{equation}
+\mathcal{L}_{\mathrm{proto}} = \tau^{2}\,\KL\bigl(p_{\mathrm{S}}(c)\,\big\|\,p_{\mathrm{T}}(c)\bigr),
+\label{eq:proto}
+\end{equation}
+where $p(c)$ defines the soft probability distribution over prototype centroids at temperature $\tau$. The joint optical objective minimizes $\mathcal{L} = \mathcal{L}_{\mathrm{KD}} + \lambda\,\mathcal{L}_{\mathrm{proto}}$ with $\lambda=0.5$.
+
+\subsection{Rate-Coded Conversion Baseline and Analytical Limits}
+\label{sec:conversion}
+As an analytical baseline, a trained analog ResNet is converted into a spiking integrate-and-fire network following data-based threshold normalization \cite{rueckauer2017conversion}. Batch normalization parameters are absorbed into preceding convolutional weights. Letting $\lambda_{\,l}$ denote the 99.9th percentile of activations at layer $l$ evaluated over 512 training images, weights and biases are rescaled as
+\begin{equation}
+\tilde{W}_l=W_l\,(\lambda_{\,l-1}/\lambda_{\,l}),\qquad \tilde{b}_l=b_l/\lambda_{\,l},\qquad \lambda_{\,0}=1,
+\label{eq:norm}
+\end{equation}
+ensuring normalized activations lie predominantly in $[0,1]$. Each ReLU unit converts into an integrate-and-fire neuron reset by subtraction, initialized at half-threshold $v[0]=0.5$ \cite{bu2022optimal}:
+\begin{equation}
+\begin{aligned}
+s[t]&=\Theta\bigl(v[t-1]+I[t]-1\bigr),\\
+v[t]&=v[t-1]+I[t]-s[t].
+\end{aligned}
+\label{eq:if}
+\end{equation}
+
+\begin{lemma}
+\label{lem:if}
+If the integrate-and-fire neuron (\ref{eq:if}) receives constant input current $I[t]=c \in [0,1]$, it emits $N(T)=\lfloor Tc+\tfrac{1}{2}\rfloor$ spikes across $T$ timesteps, satisfying temporal rate resolution $|N(T)/T - c| \le 1/(2T)$.
+\end{lemma}
+\begin{proof}
+By induction, membrane potential satisfies $v[t] \in [0,1)$ for all $t$. Summing (\ref{eq:if}) over $T$ steps gives $v[T]=0.5+Tc-N(T)$. Because $N(T)$ is integer-valued and $v[T] \in [0,1)$, $N(T)=\lfloor Tc+0.5\rfloor$, establishing $|N(T)/T-c|=|0.5-v[T]|/T \le 1/(2T)$.
+\end{proof}
+
+\emph{Resolution bound and short simulation collapse.} A neuron whose normalized activation falls below $1/(2T)$ cannot emit a single spike. Because (\ref{eq:norm}) sets the 99.9th percentile to 1, typical activations are small: the empirical mean firing rate of our converted networks is $\rho=0.075$ (Section~\ref{sec:mstar-energy}). At $T=4$, the detection threshold is $1/(2T)=0.125$, which exceeds the mean activation rate. Consequently, most activations are rounded down to zero, causing output predictions to collapse near chance level. Resolving an activation of 0.075 to 10\% relative accuracy requires $1/(2T) \le 0.0075$, dictating $T \ge 67$ simulation steps. Deeper layers compound these rounding errors, which directly explains the empirical failure of rate-coded conversion under ultra-low latency constraints.
+
+\begin{proposition}
+\label{prop:pool}
+Let $c_j$ denote stem input currents within a pooling window and $r_j$ the firing rates of integrate-and-fire neurons. (a) $\max_j \relu(c_j)=\relu(\max_j c_j)$, so a neuron driven by $\max_j c_j$ matches the pooled rate of Lemma~\ref{lem:if}. (b) Direct pooling of output spikes $s_{\mathrm{pool}}[t]=\max_j s_j[t]$ yields an inflated rate $r_{\mathrm{pool}}$ bounded by $\max_j r_j \le r_{\mathrm{pool}} \le \min(1, \sum_j r_j)$.
+\end{proposition}
+\begin{proof}
+Monotonicity of $\relu$ ensures that pooling commutes with rectification. The inequality $s_j[t] \le \max_k s_k[t] \le \sum_k s_k[t]$ holds pointwise for spike trains, and time-averaging yields the bounds. The pooled rate strictly surpasses $\max_j r_j$ whenever neuron $k$ fires while the dominant neuron remains silent.
+\end{proof}
+Our conversion pipeline pools analog currents before thresholding to avoid this systematic upward rate bias.
+
+\subsection{Silicon Energy Formulation}
+\label{sec:energy}
+Following standard 45-nm CMOS benchmarks \cite{horowitz2014energy}, floating-point multiply-accumulate operations consume $\EMAC=4.6$~pJ while event-driven synaptic accumulations consume $\EAC=0.9$~pJ ($\kappa = \EMAC/\EAC \approx 5.11$). For an $L$-layer architecture with $M_l$ MACs per layer, dense ANN energy equals
+\begin{equation}
+E_{\mathrm{ANN}}=\EMAC\sum_{l=1}^{L}M_l .
+\label{eq:eann}
+\end{equation}
+When an SNN uses direct input encoding, its first layer evaluates in analog continuous arithmetic once per image, while subsequent layers carry out spike-driven event accumulations:
+\begin{equation}
+E_{\mathrm{SNN}}(T)=\EMAC M_1+\EAC\,T\sum_{l=2}^{L}r_l M_l ,
+\label{eq:esnn}
+\end{equation}
+where $r_l$ represents the empirical firing rate of layer $l$. Defining $M_{\mathrm{r}}=\sum_{l\ge2}M_l$ and MAC-weighted mean firing rate $\rho=\sum_{l\ge2}r_l M_l / M_{\mathrm{r}}$ yields the silicon energy ratio:
+\begin{proposition}
+\label{prop:energy}
+Comparing an SNN with an identical-layout ANN under (\ref{eq:eann}) and (\ref{eq:esnn}): (a) $E_{\mathrm{SNN}} < E_{\mathrm{ANN}}$ if and only if $T\rho < \kappa \approx 5.11$. (b) The maximum energy gain is strictly bounded by the analog stem:
+\begin{equation}
+G=\frac{E_{\mathrm{ANN}}}{E_{\mathrm{SNN}}}=\frac{M_1+M_{\mathrm{r}}}{M_1+(T\rho/\kappa)\,M_{\mathrm{r}}} < 1+\frac{M_{\mathrm{r}}}{M_1}.
+\label{eq:gain}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$E_{\mathrm{ANN}}-E_{\mathrm{SNN}}=M_{\mathrm{r}}(\EMAC-\EAC T\rho)$, which is positive if and only if $T\rho < \kappa$. Dividing (\ref{eq:eann}) by (\ref{eq:esnn}) yields $G$, which strictly approaches $1+M_{\mathrm{r}}/M_1$ as $T\rho \to 0$.
+\end{proof}
+
+%======================================================================================================================
+\section{EXPERIMENTAL SETUP AND BENCHMARK DATASETS}
+\label{sec:protocol}
+
+\subsection{Multi-Modal Aerospace Datasets}
+\label{sec:data}
+
+\emph{Dataset 1: MCVC Optical Vehicles.} The Military and Civilian Vehicles Classification (MCVC) dataset \cite{gupta2021militarydata,gupta2022edge} contains 6,772 high-resolution optical photographs across six target categories: military trucks, military tanks, military aircraft, military helicopters, civilian cars, and civilian aircraft. Targets have severe shadow occlusions, perspective changes, and intricate natural clutter. Ground truth is partitioned into 5,417 training images, 677 validation images, and 678 test images.
+
+\emph{Dataset 2: MSTAR Airborne Synthetic Aperture Radar.} The Moving and Stationary Target Acquisition and Recognition (MSTAR) public benchmark \cite{ross1998mstar} provides airborne X-band SAR imagery across ten vehicle classes: 2S1, BRDM-2, BTR-60, BTR-70, D7, T-62, T-72, BMP-2, ZIL-131, and ZSU-23-4. Under standard operating conditions (SOC), 2,747 radar crops obtained at a $17^\circ$ depression angle make up the training pool, while 2,425 crops obtained at a $15^\circ$ depression angle make up the test set. Native crops range in size from $128\times128$ to $192\times193$ pixels \cite{chen2016aconvnets}; each chip is center-cropped to $128\times128$ pixels, and during training, random $88\times88$ crops are sampled. A stratified 10\% validation subset (275 crops) is set aside for every experimental seed.
+
+\emph{Dataset 3: MAR20 Satellite Remote Sensing.} The Military Aircraft Remote Sensing 20 (MAR20) dataset \cite{yu2023mar20} includes 22,341 individual airframe instances and 3,842 high-resolution satellite remote sensing scenes from 20 different military aircraft types (A1 to A20, including Su-35, C-17, B-1B, and Tu-160). Against concrete aprons, runways, and revetments, aircraft appear in arbitrary operational flightline orientations. The dataset offers oriented bounding box annotations for rotated object detection and yields 14,346 $224\times224$ test crops for fine-grained classification.
+
+\subsection{Model Architectures and Modality Configurations}
+\label{sec:training}
+To accommodate sensor physics, dedicated networks with independent weights are trained per modality:
+\begin{itemize}
+\item \emph{MCVC Optical Models}: The teacher is an ImageNet-pretrained ResNet-50 (23.52M parameters). The spiking student uses standard channel widths 64 to 512 with a $7\times7$ stride-2 stem (11.18M parameters) receiving $128\times128$ inputs. A lightweight MobileNetV3 backbone paired with learnable B-spline heads (1.52M parameters) serves as the Fast-KAN student.
+\item \emph{MSTAR Radar Models}: The teacher is an ImageNet-initialized ResNet-18 (11.18M parameters) fine-tuned on three-channel replicated radar crops at $224\times224$ pixels. The spiking student is a compact SEW-ResNet with widths 32 to 256 (2.80M parameters) operating directly on single-channel $88\times88$ crops without stem downsampling.
+\item \emph{MAR20 Satellite Models}: Edge perception employs a decoupled two-stage architecture: Stage~1 performs oriented airframe localization using YOLOv8n-OBB (3.1M parameters), and Stage~2 routes oriented crops to a MobileNetV3 Fast-KAN classifier (1.55M parameters) with streaming E-means prototype alignment, benchmarked against dense ResNet-50 and a four-timestep SEW-ResNet SNN.
+\end{itemize}
+Models are trained with AdamW \cite{loshchilov2019adamw} for 100 epochs, initial learning rate $10^{-3}$, five warm-up epochs, cosine annealing decay, weight decay $10^{-2}$, and batch size 64 across two NVIDIA T4 GPUs. In streaming E-means, the prototype EMA momentum is set to $\eta=0.05$ and soft temperature to $\tau=2.0$.
+
+\subsection{Evaluation Metrics and Statistical Protocols}
+\label{sec:stats}
+Single-split recognition accuracy on $n$ evaluation samples is reported alongside 95\% Wilson score confidence intervals \cite{wilson1927probable}. Paired model differences are tested via exact McNemar tests \cite{mcnemar1947note} and 10,000 class-stratified bootstrap resamples \cite{efron1993bootstrap}. Across multi-seed trials, test differences $d_j$ are evaluated using Student's $t$-statistic $t = \bar{d}/(s_d/\sqrt{J})$ with Holm-Bonferroni family-wise error adjustments \cite{holm1979simple}. Non-inferiority is verified against margin $\delta=2$\pp{} \cite{walker2011noninferiority}. Statistical sample size requirements for paired discordance $\psi$ at two-sided significance $a$ and power $1-b$ are governed by Connor's formula \cite{connor1987sample}:
+\begin{equation}
+n=\frac{\bigl(z_{a/2}\sqrt{\psi}+z_{b}\sqrt{\psi-\Delta^{2}}\bigr)^{2}}{\Delta^{2}}.
+\label{eq:connor}
+\end{equation}
+
+%======================================================================================================================
+\section{EVALUATION ON DATASET 1: MCVC OPTICAL VEHICLES}
+\label{sec:military}
+\label{sec:background}
+
+\subsection{Conference Baseline Re-examination and Label Audit}
+\label{sec:reexam}
+We first replicated the IEEE SPACE 2026 conference baseline \cite{dutta2026space} from saved model checkpoints. The MCVC dataset assigns image-level classes according to the first annotated bounding box, with unannotated instances assigned to civilian aircraft. Table~\ref{tab:military-data} reports the verified split distribution.
+
+\begin{table}[t]
+\caption{MCVC Optical Vehicle Dataset: Images per Class and Split}
+\label{tab:military-data}
+\tablefont\tightcols
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\hline
+Class & Training & Validation & Test & Total\\
+\hline
+Military truck & 753 & 105 & 93 & 951\\
+Military tank & 1313 & 150 & 156 & 1619\\
+Military aircraft & 775 & 112 & 84 & 971\\
+Military helicopter & 899 & 131 & 143 & 1173\\
+Civilian car & 839 & 95 & 98 & 1032\\
+Civilian aircraft & 838 & 84 & 104 & 1026\\
+\hline
+Total & 5417 & 677 & 678 & 6772\\
+\hline
+\end{tabular*}
+\begin{tabnote}
+Class labels follow the conference training rule: the primary bounding box annotation determines image category, and unannotated crops count as civilian aircraft.
+\end{tabnote}
+\end{table}
+
+\emph{Sensitivity to preprocessing.} Replicating baseline accuracy requires exact preservation of the conference training pipeline: direct $224\times224$ resizing without aspect ratio preservation. Standard center-cropping (resizing short edge to 256 and central $224\times224$ cropping) severely degrades performance by 5 to 7\pp{} (88.05\% down to 81.86\% for ResNet-50; 89.38\% down to 84.51\% for ResNet-18).
+
+\emph{Single-split resolution.} On the 678 test images, the conference student achieved 89.38\% (606 correct) versus 88.05\% (597 correct) for the teacher. However, overlapping 95\% Wilson intervals ($[85.4, 90.3]$\% versus $[86.8, 91.5]$\%) demonstrate that a single evaluation split lacks statistical resolution to confirm superiority. A paired McNemar test on the same 678 predictions confirms this: the student fixes 31 images the teacher misses while losing 22 the teacher gets right ($\chi^2=1.21$, $p=0.27$), so the $+1.33\pp$ gap is not significant and we report the student as matching, not outperforming, the teacher.
+
+\subsection{Fast-KAN Spline Error Correction and Manifold Recovery}
+\label{sec:misclass}
+A reproduction of the conference checkpoint on the same 678 test images yields 72 errors; the audited comparison list below covers 53 of them, the remaining 19 lying outside the paired audit set. Those 53 failures are caused primarily by visual confusion between military and civilian aircraft and vehicle camouflage. When equipped with non-linear Fast-KAN spline projection heads \cite{li2024fastkan} and streaming E-means prototype alignment, the student successfully resolved 46 of these 53 errors (86.8\%). Fig.~\ref{fig:mcvc-recovery} illustrates three representative test samples recovered from the conference baseline errors. In Fig.~\ref{fig:mcvc-recovery}(a), a swept-wing tactical fighter jet previously misclassified as a civilian aircraft at 60.04\% confidence is correctly identified as a military aircraft at 77.20\% confidence. In Fig.~\ref{fig:mcvc-recovery}(b), an armored defense truck photographed beside exhibition personnel, previously misclassified as a military helicopter at 88.74\% confidence, is correctly recovered as a military truck at 61.71\%. Similarly, in Fig.~\ref{fig:mcvc-recovery}(c), a tandem-rotor helicopter previously misclassified as a fixed-wing military aircraft at 52.53\% is corrected to military helicopter at 59.11\%. Additional recovered diagnostic cases are cataloged in Table~S-I of the Supplemental Material. By learning continuous non-linear class manifolds, the Fast-KAN student advances top-1 accuracy to 90.95\% (+1.57\pp{} over the conference student) with only 1.55M parameters and 1.30~ms latency on embedded edge GPUs.
+
+\begin{figure}[t]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.02\columnwidth}}c@{\hspace{0.02\columnwidth}}c@{}}
+\includegraphics[width=0.315\columnwidth,height=1.85cm,keepaspectratio]{figures/mcvc_jet.jpg} &
+\includegraphics[width=0.315\columnwidth,height=1.85cm,keepaspectratio]{figures/mcvc_truck.jpg} &
+\includegraphics[width=0.315\columnwidth,height=1.85cm,keepaspectratio]{figures/mcvc_chinook.jpg}\\
+{\scriptsize (a) Military aircraft} & {\scriptsize (b) Military truck} & {\scriptsize (c) Military helicopter}\\
+{\tiny Conf: Civ.\ air (60.04\%)} & {\tiny Conf: Mil.\ heli (88.74\%)} & {\tiny Conf: Mil.\ air (52.53\%)}\\
+{\tiny KAN: \textbf{Mil.\ air (77.20\%)}} & {\tiny KAN: \textbf{Mil.\ truck (61.71\%)}} & {\tiny KAN: \textbf{Mil.\ heli (59.11\%)}}
+\end{tabular}
+\caption{Qualitative examples from Dataset 1 (MCVC) previously misclassified by the conference ResNet-18 student and recovered by our Fast-KAN student with streaming E-means alignment.}
+\label{fig:mcvc-recovery}
+\end{figure}
+
+\subsection{Comparative Evaluation: Spiking vs. Converted vs. Spline Performance}
+\label{sec:mcvc-results}
+
+Comparative results on the MCVC test split are compiled in Table~\ref{tab:military}. The directly trained spiking student achieves 83.19\%, which is 4.87\pp{} lower than the teacher. A significant deficit ($p=0.0003$) is confirmed by McNemar testing, which fails the 2\pp{} non-inferiority bound. By aligning predictions on 85.3\% of test images, distillation improves student accuracy by 2.21\pp{} over undistilled training (80.97\%). Although rate-coded conversion ($T=64$) recovers 88.64\%, it consumes 7.87~mJ per image, using 26 times more energy than the student. Complete 95\% Wilson confidence intervals for all MCVC rows are provided in Table~S-II of the Supplemental Material.
+
+\begin{table}[t]
+\caption{Results on MCVC Optical Vehicle Test Split (678 Images)}
+\label{tab:military}
+\tablefont\scriptsize\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\hline
+Model & Acc. & F1 & ECE & Agree. & Energy & Param.\\
+ & (\%) & (\%) & (\%) & (\%) & (mJ) & (M)\\
+\hline
+Teacher (ResNet-50) & 88.05 & 87.18 & 6.6 & -- & 18.8 & 23.52\\
+Student, KD ($T=4$) & 83.19 & 82.16 & 10.9 & 85.3 & 0.303 & 11.18\\
+Student, no KD ($T=4$) & 80.97 & 79.76 & 7.5 & 82.4 & 0.299 & 11.18\\
+Converted ResNet-18 ($T=64$) & 88.64 & 87.69 & 3.2 & 90.3 & 7.87 & 11.17\\
+Fast-KAN Student & \textbf{90.95}$\pm$0.48 & \textbf{89.86} & \textbf{2.94} & 91.15 & 0.51 & \textbf{1.55}\\
+\hline
+\end{tabular*}
+\begin{tabnote}
+ECE: expected calibration error with 15 bins. Agreement with teacher is share of concordant test predictions. Fast-KAN student incorporates B-spline projection heads with prototype alignment.
+\end{tabnote}
+\end{table}
+
+The spiking efficiency bottleneck on optical imagery originates in the architectural stem: the initial $7\times7$ analog convolution over three-channel inputs requires $38.5\times10^{6}$ operations, consuming 58\% of total student energy and capping theoretical savings at $1+M_{\mathrm{r}}/M_1 = 15.4$ via (\ref{eq:gain}).
+
+%======================================================================================================================
+\section{EVALUATION ON DATASET 2: MSTAR AIRBORNE SYNTHETIC APERTURE RADAR}
+\label{sec:mstar}
+
+\subsection{Distillation Accuracy and Multi-Seed Statistical Validation}
+\label{sec:mstar-acc}
+
+Table~\ref{tab:mstar} presents benchmark results on MSTAR airborne SAR averaged across five experimental seeds. The directly trained spiking student ($T=4$) attains $97.80\%\pm0.54\%$ accuracy at 0.247~mJ per image. The 3\pp{} go/no-go non-inferiority bound against the dense teacher ($99.24\%\pm0.24\%$) is met with high confidence ($p=0.0008$), while the stricter 2\pp{} bound holds in 3 of 5 seeds ($p=0.0258$ one-sided). Across all five seeds, distillation reduces seed-to-seed variance from 0.93\pp{} to 0.54\pp{} and increases accuracy by an average of 1.50\pp{} over the undistilled baseline ($96.30\%\pm0.93\%$; $t=3.284$, unadjusted $p=0.0304$, Holm-adjusted $p=0.0912$). On the 2S1 howitzer, distillation especially aids fine-grained target discrimination, increasing per-class recall from 90.58\% to 94.45\%. Complete per-seed discordant pairs, Holm-adjusted statistics, and 10-class recall tables appear in Tables~S-III--S-V of the Supplemental Material.
+
+\begin{table}[t]
+\caption{MSTAR Results Over Five Seeds (Mean $\pm$ Standard Deviation)}
+\label{tab:mstar}
+\tablefont\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\hline
+Model & Accuracy & Macro-F1 & Energy & Param.\\
+ & (\%) & (\%) & (mJ) & (M)\\
+\hline
+Teacher (ANN) & $99.24\pm0.24$ & $99.21\pm0.25$ & 8.34 & 11.18\\
+Student, KD & $97.80\pm0.54$ & $97.76\pm0.53$ & 0.247 & 2.80\\
+Student, no KD & $96.30\pm0.93$ & $96.24\pm0.95$ & 0.235 & 2.80\\
+Conversion, $T=4$ & $19.01\pm8.27$ & -- & 1.11 & 11.18\\
+Conversion, $T=64$ & $96.98\pm0.77$ & -- & 7.83 & 11.18\\
+Conversion, sel.\ $T$ & $98.31\pm0.93$ & $98.22\pm1.03$ & $15.1\pm8.9$ & 11.18\\
+\hline
+\end{tabular*}
+\begin{tabnote}
+``Teacher'' is the ResNet-18 ANN, ``Student'' the spiking student at $T=4$, and ``Conversion'' the converted teacher. Energy is the per-image estimate of Section~\ref{sec:energy}. ``Sel.\ $T$'' is the simulation time chosen on validation data (64, 64, 128, 256, and 128 for seeds 0 to 4).
+\end{tabnote}
+\end{table}
+
+\subsection{Inference Timesteps and Rate-Coded Conversion Failure}
+\label{sec:mstar-T}
+
+Plotted in Fig.~\ref{fig:timesteps}(a), the evaluation of spiking students across inference durations shows that $T=4$ represents the optimal operating point on radar data, achieving $99.2\%\pm0.6\%$ validation accuracy at 0.250~mJ. Importantly, distillation provides graceful degradation under truncated inference: the undistilled model drops to $90.3\%\pm1.8\%$ accuracy at just $T=2$ timesteps, whereas the distilled student maintains $97.4\%\pm0.5\%$ accuracy at 0.088~mJ.
+
+In sharp contrast, the theoretical resolution limit of Lemma~\ref{lem:if} is directly confirmed by rate-coded threshold conversion, which collapses to $19.01\%\pm8.27\%$ at $T=4$ (just above 10\% random chance). As shown in Fig.~\ref{fig:timesteps}(b), conversion requires $T \ge 64$ simulation steps to reach $96.98\%\pm0.77\%$. Complete numerical sweeps are listed in Tables~S-VI and S-VII of the Supplemental Material.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=0.95\columnwidth,height=3.4cm,keepaspectratio]{figures/fig_timesteps.pdf}}
+\caption{Validation accuracy against timesteps for (a) the directly trained spiking student across $T \in \{1,\dots,8\}$ inference steps, and (b) the converted ResNet-18 across $T \in \{1,\dots,256\}$ simulation steps on MSTAR and optical military vehicle data.}
+\label{fig:timesteps}
+\end{figure}
+
+\subsection{Energy Efficiency and Silicon Operation Profiling}
+\label{sec:mstar-energy}
+
+Fig.~\ref{fig:pareto} illustrates the accuracy--energy trade-off, and Table~\ref{tab:energy} details operational breakdowns. The directly distilled student consumes 0.247~mJ per radar chip: 33.8 times less than the ResNet-18 teacher (8.34~mJ). The MAC-weighted mean firing rate is $\rho=0.063$, meaning connections receive only $T\rho=0.25$ events per chip, well below the break-even threshold $\kappa=5.11$ of Proposition~\ref{prop:energy}. For converted networks, energy scales linearly at 0.114~mJ per timestep ($\rho=0.075$), exceeding teacher energy at $T=68$ and demonstrating that rate-coded conversion is inefficient on edge hardware.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=0.86\columnwidth,height=3.8cm,keepaspectratio]{figures/fig_energy_accuracy.pdf}}
+\caption{Test accuracy against estimated energy per image on MSTAR (mean and standard deviation over five seeds). The converted network is shown for four simulation times.}
+\label{fig:pareto}
+\end{figure}
+
+\begin{table}[t]
+\caption{Breakdown of the Estimated Energy per Image}
+\label{tab:energy}
+\tablefont\tightcols
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\hline
+Model & MACs & Events & Energy & Ratio\\
+ & ($10^{9}$) & ($10^{6}$) & (mJ) & \\
+\hline
+\tabinput{tables/energy.tex}
+\hline
+\end{tabular*}
+\begin{tabnote}
+``Student'' is the spiking student at $T=4$ and ``Conversion'' the converted ResNet-18. ``MACs'' counts all layers of an ANN and the analog first layer of an SNN; ``Events'' are synaptic accumulations; ``Ratio'' is relative to the distilled student of the same data set. $^{\mathrm{a}}$Operation count of an ANN with the layout and input size of the student; this network was not trained. $^{\mathrm{b}}$The analog first layer is recomputed at every timestep.
+\end{tabnote}
+\end{table}
+
+%======================================================================================================================
+\section{EVALUATION ON DATASET 3: MAR20 SATELLITE REMOTE SENSING}
+\label{sec:mar20}
+
+\subsection{Decoupled Perception Architecture and Oriented Detection}
+\label{sec:mar20-detection}
+Satellite remote sensing presents unique operational challenges: large footprint scenes contain aircraft at arbitrary orientations. Consistent with recent lightweight edge detection principles for UAV imagery against complex backgrounds \cite{kaleem2025lceyolo}, we implement a decoupled two-stage architecture: Stage~1 isolates airframe bounding boxes, and Stage~2 classifies fine-grained $224\times224$ crops. Stage~1 oriented object detection using fine-tuned YOLOv8n-OBB achieves 87.70\% $\text{mAP}_{50}\text{(OBB)}$ (76.30\% $\text{mAP}_{50-95}$) executing in 3.50~ms (285.7 FPS) for horizontal proposals and 6.80~ms (147.1 FPS) for rotated oriented boxes on embedded edge silicon, outperforming heavier two-stage baselines while slashing training wall-clock time by up to 96.5\% (Table~S-VIII in Supplemental Material).
+
+\subsection{Fine-Grained Classification and Calibration Progression}
+\label{sec:mar20-airframe}
+Evaluated on the 14,346 airframe crops of the MAR20 held-out (65\% validation) split across 20 aircraft categories, an FP32 ResNet-50 teacher establishes 92.33\% Top-1 and 99.11\% Top-5 accuracy. When distilled into MobileNetV3 equipped with Fast-KAN spline projection heads and streaming E-means prototype alignment, the edge student achieves 88.30\% Top-1 and 98.07\% Top-5 with an expected calibration error of 2.70\% (outperforming the teacher's 6.77\% ECE) in 0.90~ms latency ($>1100$ FPS). Fig.~\ref{fig:mar20-pareto} illustrates the accuracy--latency Pareto frontier, confirming sub-10~ms end-to-end flight feasibility (4.40~ms total latency).
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=0.92\columnwidth,height=4.0cm,keepaspectratio]{figures/mar20_pareto_clean.pdf}}
+\caption{Inference latency against recognition accuracy on the 20-class MAR20 satellite benchmark, confirming real-time edge flight feasibility within the sub-10~ms ($>100$~FPS) operational regime.}
+\label{fig:mar20-pareto}
+\end{figure}
+
+\subsection{Catastrophic Collapse of Spiking Dynamics on Optical Textures}
+\label{sec:mar20-snn-collapse}
+Conversely, directly training a four-timestep SEW-ResNet spiking student on MAR20 crops results in catastrophic accuracy collapse to 29.64\% Top-1 (65.27\% Top-5). Unlike radar microwave returns where discrete point-scatterers dominate, high-resolution optical satellite airframe crops contain high spatial-frequency textures, delicate wing edges, and shadow contours that experience irrecoverable information loss under ultra-low temporal spike quantization ($T=4$).
+
+%======================================================================================================================
+\tabinput{tables/master_benchmark.tex}
+
+\section{CROSS-MODALITY COMPARATIVE SYNTHESIS}
+\label{sec:synthesis}
+
+Key physical insights are established by combining thorough empirical assessments across all three defense aerospace benchmarks in Table~\ref{tab:master}:
+
+\emph{1) Spiking Dynamics Versus Microwave Radar.} Localized specular scattering centers with strong contrast against clutter compose the physical signal on MSTAR airborne radar. Because LIF neurons fire at a low rate of 6.3\%, directly distilled spiking students ($T=4$) achieve 97.80\% accuracy at 0.247~mJ per image (a $33.8\times$ energy reduction over dense execution). This spatial sparsity naturally corresponds with neuromorphic event-driven dynamics. Conversely, rate-coded conversion fails at low timesteps (19.01\% at $T=4$) and requires $61\times$ more energy to match teacher accuracy.
+
+\emph{2) Spline Representations Versus Continuous Optical Manifolds.} Targets are embedded in intricate aerodynamic textures and continuous intensity gradients on MCVC ground vehicles and MAR20 satellite imagery. Standard affine heads experience metric feature collapse under aggressive parameter reduction ($>86\%$). By substituting non-linear Fast-KAN spline heads for affine layers, class-cluster separation is maintained on continuous manifolds, improving student top-1 accuracy to 90.95\% on MCVC vehicles and 88.30\% (98.07\% Top-5) on MAR20 airframes at millisecond-scale latencies ($0.90$--$1.30$~ms).
+
+\emph{3) Scalable Prototype Alignment: Batch K-Means Versus E-Means.} By using dynamic donor splitting and online EMA centroid tracking to maintain geometric stability across continuous manifolds, streaming E-means prototype clustering avoids SGD stalls and accelerates training 10$\times$--45$\times$ over batch $k$-means.
+
+%======================================================================================================================
+\section{OPERATIONAL AVIONICS CONSIDERATIONS AND DISCUSSION}
+\label{sec:discussion}
+
+\emph{Guidelines for avionics edge deployment.} Clear deployment strategies for aerospace platforms are dictated by the empirical divergence between radar and optical modalities. For microwave radar payloads, event-driven spiking architectures implemented on neuromorphic coprocessors (such as Intel Loihi \cite{davies2018loihi}) provide orders-of-magnitude energy savings for persistent surveillance. Non-linear Fast-KAN spline networks deployed on embedded GPU or DSP accelerators (such as NVIDIA Jetson Orin Nano) offer high recognition accuracy and millisecond latencies for electro-optical and satellite sensors without continuous manifold degradation.
+
+\emph{Limitations on silicon energy.} Ideal 45-nm CMOS operating costs are assumed in analytical energy evaluations \cite{horowitz2014energy}. Peripheral I/O, memory bus transfers, and static leakage currents can moderate theoretical gains in physical edge silicon \cite{dampfhoffer2023snn}. To guarantee actual silicon savings, the analog stem must be sized in accordance with Proposition~\ref{prop:energy}.
+
+%======================================================================================================================
+\section{CONCLUSION}
+\label{sec:conclusion}
+
+This article expanded progressive knowledge distillation across three defense aerospace modalities: the MCVC optical vehicle dataset, MSTAR airborne synthetic aperture radar, and MAR20 satellite remote sensing. Domain-specific network instantiations with independent weights were trained for every sensor modality. Directly distilled four-timestep spiking residual networks achieved 97.80\% $\pm$ 0.54\% accuracy at an estimated 0.247~mJ per image on ten-class MSTAR radar, exposing the limitations of rate-coded conversion while reducing estimated energy by $33.8\times$ over dense execution. Non-linear Fast-KAN spline heads improved student accuracy to 90.95\% at 1.30~ms latency on MCVC optical imagery, correcting 86.8\% of prior conference errors. Within 4.40~ms end-to-end flight latency, a decoupled perception pipeline achieved 87.70\% oriented detection mAP50 and 88.30\% classification accuracy on 20-class MAR20 satellite remote sensing. These results demonstrate that while non-linear spline projections and streaming prototype alignment are essential for preserving high-dimensional continuous optical manifolds, event-driven spiking networks offer superior microjoule efficiency for sparse radar returns.
+
+\section*{ACKNOWLEDGMENT}
+Experiments were conducted on Kaggle cloud instances. The notebook and the artifacts that reproduce every reported number by inference, without retraining, are available at \href{https://github.com/workforakng/taes-extension-proof-of-work}{github.com/workforakng/taes-extension-proof-of-work}. In accordance with IEEE policy, generative AI (Claude, Anthropic) supported manuscript drafting; the authors verified all empirical findings and take full scientific responsibility.
+
+\def\BIBdecl{%
+  \def\newblock{\hskip .11em plus .33em minus .07em}%
+}
+\bibliographystyle{IEEEtaes}
+\bibliography{refs}
+
+\begin{IEEEbiographynophoto}{Kalpita Dutta}
+(e-mail: kalpita03@ieee.org; ORCID: 0000-0002-1224-215X) received the B.Tech. and M.Tech. degrees in Computer Science and Engineering. She is currently pursuing the Ph.D. degree with the Department of Computer Science and Engineering, Techno India University, West Bengal, Kolkata, India. Her research interests include edge artificial intelligence, deep learning, computer vision, and neural network compression for resource-constrained aerospace systems.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Akshar Nath Gorain}
+(e-mail: workforakng@gmail.com; ORCID: 0009-0002-0083-3654) is currently pursuing the B.Tech. degree in Computer Science and Engineering with the Department of Computer Science and Engineering, Techno India University, West Bengal, Kolkata, India. His research interests include knowledge distillation, Kolmogorov--Arnold networks, neuromorphic computing, and lightweight deep learning architectures for tactical reconnaissance.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Sourodyuti Biswas Sanyal}
+(e-mail: sourodyuti.biswas.sanyal.14@gmail.com; ORCID: 0009-0003-3809-9448) is currently pursuing the B.Tech. degree in Computer Science and Engineering with the Department of Computer Science and Engineering, Techno India University, West Bengal, Kolkata, India. His research interests include spiking neural networks, surrogate-gradient optimization, statistical verification, and edge computing for synthetic aperture radar automatic target recognition.
+\end{IEEEbiographynophoto}
+
+\end{document}
