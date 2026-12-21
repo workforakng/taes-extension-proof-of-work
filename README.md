@@ -48,7 +48,7 @@ python3 ../verify_all_claims.py                     # energy bounds
 | `mcvc_test_678.zip` | the 678 conference test images |
 | `teacher_resnet50.pth`, `assistant_resnet34.pth`, `student_resnet18.pth` | the published MCVC checkpoints |
 | `mcvc_mv3_fastkan_emeans_seed42.pth` | the Fast-KAN edge student, seed 42 |
-| `snn_mcvc_student_kd.pth`, `snn_mcvc_student_nokd.pth` | the two spiking students (11.18 M, T=4), saved weights |
+| `snn_mcvc_student_kd.pth`, `snn_mcvc_student_nokd.pth` | the two spiking students (11.18 M, T=4), saved weights from one training run (seed 42) |
 | `spiking_resnet.py` | the network definition they load into; forward path only, no training code |
 | `teacher.npz`, `student_kd.npz`, `student_nokd.npz`, `student_conv.npz` | per-image logits of the spiking rows |
 | `mcvc_conf_verified_results.json`, `mstar_repro_5seed_verified.json`, `mar20_eval_verified.json` | the rerun results the tables cite |
@@ -62,8 +62,10 @@ python3 ../verify_all_claims.py                     # energy bounds
 | Kalpita Dutta | [0000-0002-1224-215X](https://orcid.org/0000-0002-1224-215X) |
 | Akshar Nath Gorain | [0009-0002-0083-3654](https://orcid.org/0009-0002-0083-3654) |
 | Sourodyuti Biswas Sanyal | [0009-0003-3809-9448](https://orcid.org/0009-0003-3809-9448) |
+| Anindya Kumar Biswas | [0000-0002-7319-0314](https://orcid.org/0000-0002-7319-0314) |
+| Nibaran Das | [0000-0002-2426-9915](https://orcid.org/0000-0002-2426-9915) |
 
-Department of Computer Science and Engineering, Techno India University, West Bengal, Kolkata 700091, India.
+K. Dutta, A. N. Gorain, and S. B. Sanyal: Department of Computer Science and Engineering, Techno India University, West Bengal, Kolkata 700091, India. A. K. Biswas: Department of Computer Science and Business Systems, Techno India University, West Bengal, Kolkata 700091, India. N. Das: Department of Computer Science and Engineering, Jadavpur University, Kolkata 700032, India.
 
 
 ## What is reproduced, and how
